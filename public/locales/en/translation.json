@@ -2,7 +2,7 @@
     "banner": "Thank you to everyone who joined the 1st Latam Creative AI Festival 🎬",
     "gallery": {
         "badge": "Recap",
-        "title": "Festival Gallery",
+        "title": "Two nights in the theater.",
         "subtitle": "Moments from two nights of AI cinema at Life Cinemas."
     },
     "intro": {
@@ -23,33 +23,41 @@
         "supports": "Supports",
         "mediaPartners": "Media Partners",
         "organizes": "Organizes",
-        "partners": "Partners"
+        "partners": "Partners",
+        "heading": "The people who made 2026 possible.",
+        "pitch": "We are building the 2027 edition. If your brand wants in, let's talk.",
+        "cta": "Become a sponsor"
     },
     "nav": {
         "festival": "The Festival",
         "dates": "Dates",
-        "films": "Selected Films",
+        "films": "Selection",
         "gallery": "Gallery",
         "program": "Program",
         "jury": "Jury",
         "speakers": "Speakers",
         "awards": "Winners",
         "submit": "Submit",
-        "submitProject": "Get Tickets"
+        "submitProject": "Get Tickets",
+        "edition": "2027 edition",
+        "recap": "2026",
+        "cta": "Call for entries"
     },
     "films": {
         "badge": "Official Selection",
-        "title": "Selected Films",
-        "subtitle": "The 18 films screened at Sticks N' Festival",
-        "outOfCompetition": "Out of Competition"
+        "title": "2026 official selection",
+        "subtitle": "18 shorts, 17 in competition. Drag to browse.",
+        "outOfCompetition": "Out of Competition",
+        "outOfCompetitionShort": "O/C"
     },
     "hero": {
-        "subtitle": "1st Latam Creative AI Festival",
+        "subtitle": "When you can create anything,",
         "cta": "Get Tickets",
         "ticketsSoon": "Tickets go on sale soon",
-        "dates": "May 28-29, 2026",
+        "dates": "April 1-2, 2027",
         "togetherWith": "together with",
-        "present": "present"
+        "present": "present",
+        "kicker": "2nd edition · AI film festival"
     },
     "festival": {
         "title": "The Festival",
@@ -185,7 +193,7 @@
         },
         "contact": {
             "title": "Questions?",
-            "text": "If you have questions about eligibility, submission requirements, or any other aspect of the festival, please contact us at <a href=\"mailto:yves@vapai.studio\" class=\"text-primary hover:underline\">yves@vapai.studio</a>."
+            "text": "If you have questions about eligibility, submission requirements, or any other aspect of the festival, please contact us at <a href=\"mailto:hola@souts.studio\" class=\"text-primary hover:underline\">hola@souts.studio</a>."
         }
     },
     "jury": {
@@ -195,7 +203,8 @@
             "pabloCasacuberta": "Writer & Artist",
             "florenciaFascioli": "Researcher & Lecturer",
             "fernandoEpstein": "Filmmaker & Editor"
-        }
+        },
+        "heading": "2026 jury and speakers"
     },
     "speakers": {
         "title": "Speakers",
@@ -219,23 +228,29 @@
                 "Industry 4.0",
                 "Latam Tech"
             ]
-        }
+        },
+        "single": "Speaker"
     },
     "awards": {
-        "title": "Award Winners",
+        "title": "2026 winners",
         "description": "The winners of the 1st Sticks n' Festival.",
-        "bestInternational": "Best International AI Film",
+        "bestInternational": "Best short film",
         "pitchCompetition": "Most Creative use of AI",
-        "bestUruguayan": "Best Uruguayan AI Film",
+        "bestUruguayan": "Best Uruguayan short film",
         "prizes": {
-            "bestInternational": "USD 2.500 Cash",
+            "bestInternational": "USD 2,500",
             "pitchCompetition": "",
-            "bestUruguayan": "USD 4.000 in Musitelli Credits"
+            "bestUruguayan": "USD 4,000 in Musitelli credits"
         },
         "winner": "Winner",
         "director": "Dir.",
         "country": "Country",
-        "tba": "To be announced"
+        "tba": "To be announced",
+        "mentions": "Special mentions",
+        "mentionsList": [
+            "The Light That Remains, by Ihor Khoroshylov (Ukraine)",
+            "Sinuca de Bico, by Odair Faleco (Brazil)"
+        ]
     },
     "team": {
         "title": "The Team",
@@ -274,7 +289,11 @@
     "footer": {
         "rights": "All rights reserved.",
         "builtBy": "Built by",
-        "organizedBy": "Organized by"
+        "organizedBy": "Organized by",
+        "rules": "2026 rules",
+        "faq": "FAQ",
+        "contact": "Contact",
+        "tagline": "AI film festival. Montevideo, Uruguay."
     },
     "submit": {
         "title": "Competitions & Submission",
@@ -346,5 +365,67 @@
             "submitButton": "Submit Project",
             "submitting": "Submitting..."
         }
+    },
+    "game": {
+        "aria": "Pick-up sticks game",
+        "title": "Pick-up sticks",
+        "hint": "Only take sticks with nothing lying on top. Clear the title.",
+        "playing": "Free sticks only. Three misses and the pile moves.",
+        "collapsed": "The pile moved. Dealing again.",
+        "won": "Table cleared in {{time}}, {{score}} points. That is what sticks.",
+        "strikes": "{{n}} of {{max}} misses",
+        "best": "Best",
+        "again": "Again",
+        "deal": "Deal"
+    },
+    "edition": {
+        "label": "2027 edition",
+        "title": "We are back in Montevideo. Two nights of AI cinema on the big screen.",
+        "paragraphs": [
+            "On April 1-2, 2027 we return to Life Cinemas Alfabeta for two nights of international short films, talks and conversations with filmmakers.",
+            "We seek out the next generation of filmmakers and bring their stories to the big screen. The call is international and opens January 15."
+        ],
+        "dates": {
+            "open": "Call for entries opens",
+            "close": "Call for entries closes",
+            "selection": "Official selection",
+            "festival": "Festival at Life Cinemas Alfabeta"
+        },
+        "cta": "Submit on FilmFreeway",
+        "follow": "Follow on Instagram",
+        "note": "2027 rules will be published when the call opens."
+    },
+    "questions": {
+        "label": "What sticks?",
+        "title": "When you can create anything, what is left standing?",
+        "items": [
+            "What happens when making a film costs the same as writing a book?",
+            "Will we all keep watching the same film?",
+            "What does it mean to be a director in 2030?",
+            "Who will be the first film star who never existed?"
+        ]
+    },
+    "recap": {
+        "label": "First edition",
+        "title": "This was 2026.",
+        "body": "On May 28-29, 2026 we filled Life Cinemas Alfabeta with short films from all over the world, made with AI tools and directed by people. We were not there to convince anyone of anything: we were there to show what artists are doing with these tools, eat popcorn and be moved.",
+        "stats": [
+            {
+                "value": "1,400",
+                "label": "Shorts received"
+            },
+            {
+                "value": "91",
+                "label": "Countries"
+            },
+            {
+                "value": "18",
+                "label": "On the big screen"
+            },
+            {
+                "value": "331",
+                "label": "Attendees over two nights"
+            }
+        ]
     }
 }

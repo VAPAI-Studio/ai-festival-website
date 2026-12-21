@@ -2,7 +2,7 @@
     "banner": "Gracias a todos los que fueron parte del 1er Festival de IA Creativa de Latam 🎬",
     "gallery": {
         "badge": "Recap",
-        "title": "Galería del Festival",
+        "title": "Dos noches en la sala.",
         "subtitle": "Momentos de dos noches de cine con IA en Life Cinemas."
     },
     "intro": {
@@ -23,33 +23,41 @@
         "supports": "Apoya",
         "mediaPartners": "Media Partners",
         "organizes": "Organiza",
-        "partners": "Socios"
+        "partners": "Socios",
+        "heading": "Quienes lo hicieron posible en 2026.",
+        "pitch": "Estamos armando la edición 2027. Si tu marca quiere estar, hablemos.",
+        "cta": "Quiero ser sponsor"
     },
     "nav": {
         "festival": "El Festival",
         "dates": "Fechas",
-        "films": "Películas Seleccionadas",
+        "films": "Selección",
         "gallery": "Galería",
         "program": "Programa",
         "jury": "Jurado",
         "speakers": "Speakers",
         "awards": "Ganadores",
         "submit": "Enviar",
-        "submitProject": "Conseguí tus entradas"
+        "submitProject": "Conseguí tus entradas",
+        "edition": "Edición 2027",
+        "recap": "2026",
+        "cta": "Convocatoria"
     },
     "films": {
         "badge": "Selección Oficial",
-        "title": "Películas Seleccionadas",
-        "subtitle": "Las 18 películas que se proyectarán en el primer Festival de Cine con IA.",
-        "outOfCompetition": "Fuera de Competencia"
+        "title": "Selección oficial 2026",
+        "subtitle": "18 cortos, 17 en competencia. Arrastrá para recorrer.",
+        "outOfCompetition": "Fuera de Competencia",
+        "outOfCompetitionShort": "F/C"
     },
     "hero": {
-        "subtitle": "1er Festival Latam de IA Creativa",
+        "subtitle": "When you can create anything,",
         "cta": "Conseguí tus entradas",
         "ticketsSoon": "Las entradas se ponen a la venta en breve",
-        "dates": "28 y 29 de Mayo, 2026",
+        "dates": "1 y 2 de abril de 2027",
         "togetherWith": "junto con",
-        "present": "presentan"
+        "present": "presentan",
+        "kicker": "2.ª edición · Festival de cine con IA"
     },
     "festival": {
         "title": "El Festival",
@@ -185,7 +193,7 @@
         },
         "contact": {
             "title": "¿Preguntas?",
-            "text": "Si tienes preguntas sobre elegibilidad, requisitos de envío o cualquier otro aspecto del festival, contáctanos en <a href=\"mailto:yves@vapai.studio\" class=\"text-primary hover:underline\">yves@vapai.studio</a>."
+            "text": "Si tienes preguntas sobre elegibilidad, requisitos de envío o cualquier otro aspecto del festival, contáctanos en <a href=\"mailto:hola@souts.studio\" class=\"text-primary hover:underline\">hola@souts.studio</a>."
         }
     },
     "jury": {
@@ -195,7 +203,8 @@
             "pabloCasacuberta": "Escritor & Artista",
             "florenciaFascioli": "Investigadora & Docente",
             "fernandoEpstein": "Cineasta & Editor"
-        }
+        },
+        "heading": "Jurado y speakers 2026"
     },
     "speakers": {
         "title": "Speakers",
@@ -219,23 +228,29 @@
                 "Industria 4.0",
                 "Latam Tech"
             ]
-        }
+        },
+        "single": "Speaker"
     },
     "awards": {
-        "title": "Ganadores",
+        "title": "Ganadores 2026",
         "description": "Los ganadores del 1er Sticks n' Festival.",
-        "bestInternational": "Mejor Película IA Internacional",
+        "bestInternational": "Mejor corto",
         "pitchCompetition": "Uso más creativo de la IA",
-        "bestUruguayan": "Mejor Película IA Uruguaya",
+        "bestUruguayan": "Mejor corto uruguayo",
         "prizes": {
-            "bestInternational": "USD 2.500 Cash",
+            "bestInternational": "USD 2.500",
             "pitchCompetition": "",
-            "bestUruguayan": "USD 4.000 en Créditos Musitelli"
+            "bestUruguayan": "USD 4.000 en créditos Musitelli"
         },
         "winner": "Ganador",
         "director": "Dir.",
         "country": "País",
-        "tba": "Por anunciar"
+        "tba": "Por anunciar",
+        "mentions": "Menciones",
+        "mentionsList": [
+            "The Light That Remains, de Ihor Khoroshylov (Ucrania)",
+            "Sinuca de Bico, de Odair Faleco (Brasil)"
+        ]
     },
     "team": {
         "title": "El Equipo",
@@ -274,7 +289,11 @@
     "footer": {
         "rights": "Todos los derechos reservados.",
         "builtBy": "Creado por",
-        "organizedBy": "Organizado por"
+        "organizedBy": "Organizado por",
+        "rules": "Bases 2026",
+        "faq": "Preguntas frecuentes",
+        "contact": "Contacto",
+        "tagline": "Festival de cine con inteligencia artificial. Montevideo, Uruguay."
     },
     "submit": {
         "title": "Competiciones y Envío",
@@ -346,5 +365,67 @@
             "submitButton": "Enviar Proyecto",
             "submitting": "Enviando..."
         }
+    },
+    "game": {
+        "aria": "Juego de palitos chinos",
+        "title": "Palitos chinos",
+        "hint": "Sacá solo los palitos que no tengan ninguno encima. Despejá el título.",
+        "playing": "Solo los que están libres. Tres errores y se mueve la pila.",
+        "collapsed": "Se movió la pila. Repartimos de nuevo.",
+        "won": "Mesa limpia en {{time}}, {{score}} puntos. Eso es lo que queda.",
+        "strikes": "{{n}} de {{max}} errores",
+        "best": "Récord",
+        "again": "Otra vez",
+        "deal": "Repartir"
+    },
+    "edition": {
+        "label": "Edición 2027",
+        "title": "Volvemos a Montevideo. Dos noches de cine con IA en pantalla grande.",
+        "paragraphs": [
+            "El 1 y 2 de abril de 2027 volvemos a Life Cinemas Alfabeta con dos noches de cortos internacionales, charlas y encuentros con realizadores.",
+            "Buscamos a la próxima generación de cineastas para llevar sus historias a la pantalla grande. La convocatoria es internacional y abre el 15 de enero."
+        ],
+        "dates": {
+            "open": "Abre la convocatoria",
+            "close": "Cierra la convocatoria",
+            "selection": "Selección oficial",
+            "festival": "Festival en Life Cinemas Alfabeta"
+        },
+        "cta": "Postular en FilmFreeway",
+        "follow": "Seguir en Instagram",
+        "note": "Las bases 2027 se publican con la apertura."
+    },
+    "questions": {
+        "label": "What sticks?",
+        "title": "Cuando se puede crear cualquier cosa, ¿qué es lo que queda?",
+        "items": [
+            "¿Qué pasa cuando hacer una película cuesta lo mismo que escribir un libro?",
+            "¿Vamos a seguir viendo todos la misma película?",
+            "¿Qué significa ser director en 2030?",
+            "¿Cuál va a ser la primera estrella de cine que nunca existió?"
+        ]
+    },
+    "recap": {
+        "label": "Primera edición",
+        "title": "Así fue 2026.",
+        "body": "El 28 y 29 de mayo de 2026 llenamos Life Cinemas Alfabeta con cortos de todo el mundo hechos con herramientas de IA y dirigidos por personas. No fuimos a convencer a nadie de nada: fuimos a mostrar lo que los artistas están haciendo con estas herramientas, a comer pop y a dejarnos conmover.",
+        "stats": [
+            {
+                "value": "1.400",
+                "label": "Cortos recibidos"
+            },
+            {
+                "value": "91",
+                "label": "Países"
+            },
+            {
+                "value": "18",
+                "label": "En pantalla grande"
+            },
+            {
+                "value": "331",
+                "label": "Asistentes en dos noches"
+            }
+        ]
     }
 }

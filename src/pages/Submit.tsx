@@ -102,7 +102,7 @@ export function Submit() {
             </section>
 
             {/* Key Dates */}
-            <section className="bg-white/5 rounded-2xl p-8 border border-white/10">
+            <section className="bg-ink/5 rounded-2xl p-8 border border-ink/15">
                 <h2 className="text-2xl font-bold mb-8 text-center">{t('dates.title')}</h2>
                 <div className="grid gap-6 md:grid-cols-4">
                     {[
@@ -124,7 +124,7 @@ export function Submit() {
                 <h2 className="text-2xl font-bold mb-8 text-center">{t('submit.categories.title')}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     {categories.map((cat, index) => (
-                        <Card key={index} className="bg-transparent border-white/10 hover:border-primary/50 transition-colors">
+                        <Card key={index} className="bg-transparent border-ink/15 hover:border-primary/50 transition-colors">
                             <CardHeader>
                                 <div className="mb-4 w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
                                     <cat.icon className="w-6 h-6" />
@@ -143,7 +143,7 @@ export function Submit() {
 
 
             {/* Eligibility & Criteria */}
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white/5 rounded-2xl p-8 md:p-12 border border-white/10">
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-12 bg-ink/5 rounded-2xl p-8 md:p-12 border border-ink/15">
                 <div className="space-y-6">
                     <h2 className="text-2xl font-bold">{t('submit.eligibility.title')}</h2>
                     <ul className="space-y-3 text-muted-foreground">

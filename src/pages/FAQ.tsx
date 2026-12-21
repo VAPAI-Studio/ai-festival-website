@@ -182,7 +182,7 @@ function renderInline(text: string) {
     if (m.index > last) nodes.push(text.slice(last, m.index));
 
     if (m[1] !== undefined) {
-      nodes.push(<strong key={key++} className="text-gray-200">{m[1]}</strong>);
+      nodes.push(<strong key={key++} className="text-ink">{m[1]}</strong>);
     } else {
       const label = m[2];
       const url = m[3];
@@ -192,7 +192,7 @@ function renderInline(text: string) {
           key={key++}
           href={isExternal ? url : `/#${url}`}
           {...(isExternal ? { target: "_blank", rel: "noreferrer" } : {})}
-          className="text-[#00ff9d] hover:underline"
+          className="text-tomato hover:underline"
         >
           {label}
         </a>
@@ -209,10 +209,10 @@ function FAQAccordion({ item }: { item: FAQItem }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="border-b border-gray-800 last:border-0">
+    <div className="border-b border-ink/15 last:border-0">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between py-6 text-left transition-colors hover:text-[#00ff9d]"
+        className="flex w-full items-center justify-between py-6 text-left transition-colors hover:text-tomato"
       >
         <span className="text-lg font-medium">{item.question}</span>
         <ChevronDown
@@ -221,8 +221,8 @@ function FAQAccordion({ item }: { item: FAQItem }) {
         />
       </button>
       {isOpen && (
-        <div className="pb-6 text-gray-400">
-          <div className="prose prose-invert max-w-none">
+        <div className="pb-6 text-ink/70">
+          <div className="max-w-none">
             {item.answer.split("\n").map((line, i) => (
               <p key={i} className="mb-2 last:mb-0">
                 {renderInline(line)}
@@ -265,14 +265,14 @@ export function FAQ() {
         </script>
       </Helmet>
 
-      <div className="relative overflow-hidden bg-black text-white">
+      <div className="relative overflow-hidden text-ink">
         {/* Hero Section */}
         <section className="relative px-6 py-24 lg:px-8">
           <div className="mx-auto max-w-4xl text-center">
-            <h1 className="mb-6 text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            <h1 className="mb-6 text-5xl font-bold tracking-tight text-ink sm:text-6xl lg:text-7xl">
               FAQ
             </h1>
-            <p className="text-xl text-gray-400">
+            <p className="text-xl text-ink/70">
               Everything you need to know about Sticks n' Festival
             </p>
           </div>
@@ -283,7 +283,7 @@ export function FAQ() {
           <div className="mx-auto max-w-4xl space-y-12">
             {faqSections.map((section, idx) => (
               <div key={idx}>
-                <h2 className="mb-6 text-2xl font-bold text-[#00ff9d]">
+                <h2 className="mb-6 text-2xl font-bold text-tomato">
                   {section.title}
                 </h2>
                 <div className="space-y-0">
@@ -297,15 +297,15 @@ export function FAQ() {
         </section>
 
         {/* CTA Section */}
-        <section className="relative border-t border-gray-800 px-6 py-16 text-center lg:px-8">
+        <section className="relative border-t border-ink/15 px-6 py-16 text-center lg:px-8">
           <div className="mx-auto max-w-2xl">
             <h2 className="mb-4 text-3xl font-bold">Still have questions?</h2>
-            <p className="mb-8 text-gray-400">
+            <p className="mb-8 text-ink/70">
               We're here to help. Reach out and we'll get back to you soon.
             </p>
             <a
               href="mailto:info@souts.uy"
-              className="inline-block rounded-lg bg-[#00ff9d] px-8 py-3 font-semibold text-black transition-colors hover:bg-[#00cc7d]"
+              className="inline-block rounded-full bg-ink px-8 py-3 font-semibold text-bone transition-colors hover:bg-tomato"
             >
               Contact Us
             </a>

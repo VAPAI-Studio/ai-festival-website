@@ -1,89 +1,43 @@
 import { siteConfig } from "../config/site";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { Instagram, Twitter, MessageCircle, Github } from "lucide-react";
 
 export function Footer() {
     const { t } = useTranslation();
 
     return (
-        <footer className="border-t border-white/10 bg-black/90 backdrop-blur-sm">
-            <div className="container mx-auto px-4 py-12 md:py-16">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                    {/* Brand Column */}
-                    <div className="space-y-4">
-                        <Link to="/" className="flex items-center gap-2 font-bold text-2xl tracking-tighter">
-                            <span className="bg-clip-text text-transparent bg-gradient-to-r from-orange-500 to-orange-300">
-                                {siteConfig.name}
-                            </span>
-                        </Link>
-                        <p className="text-sm text-muted-foreground">
-                            {siteConfig.description}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            {siteConfig.city}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                            {t('footer.organizedBy')}{" "}
-                            <a
-                                href="https://souts.studio"
-                                target="_blank"
-                                rel="noreferrer"
-                                className="font-medium underline underline-offset-4 hover:text-primary transition-colors"
-                            >
-                                SOUTS — The AI-Native Film Production Company
-                            </a>
-                        </p>
-                    </div>
-
-                    {/* Quick Links */}
-                    <div className="space-y-4">
-                        <h3 className="font-bold text-lg">{t('nav.festival')}</h3>
-                        <nav className="flex flex-col gap-2 text-sm text-muted-foreground">
-                            <Link to="/#festival" className="hover:text-primary transition-colors">{t('nav.festival')}</Link>
-                            <Link to="/#dates" className="hover:text-primary transition-colors">{t('nav.dates')}</Link>
-                            <Link to="/#program" className="hover:text-primary transition-colors">{t('nav.program')}</Link>
-                            <Link to="/#jury" className="hover:text-primary transition-colors">{t('nav.jury')}</Link>
-                            <Link to="/#awards" className="hover:text-primary transition-colors">{t('nav.awards')}</Link>
-                            <Link to="/rules" className="hover:text-primary transition-colors">Rules & Terms</Link>
-                            <Link to="/faq" className="hover:text-primary transition-colors">FAQ</Link>
-                        </nav>
-                    </div>
-
-                    {/* Socials */}
-                    <div className="space-y-4">
-                        <h3 className="font-bold text-lg">Connect</h3>
-                        <nav className="flex flex-col gap-2 text-sm text-muted-foreground">
-                            <a href={siteConfig.links.instagram} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors flex items-center gap-2">
-                                <Instagram className="w-4 h-4" /> Instagram
-                            </a>
-                            <a href={siteConfig.links.github} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors flex items-center gap-2">
-                                <Github className="w-4 h-4" /> GitHub
-                            </a>
-                            <a href={siteConfig.links.twitter} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors flex items-center gap-2">
-                                <Twitter className="w-4 h-4" /> Twitter
-                            </a>
-                            <a href={siteConfig.links.discord} target="_blank" rel="noreferrer" className="hover:text-primary transition-colors flex items-center gap-2">
-                                <MessageCircle className="w-4 h-4" /> Discord
-                            </a>
-                        </nav>
-                    </div>
-
-
+        <footer className="bg-bone border-t border-ink/15">
+            <div className="container mx-auto px-4 md:px-8 py-16 md:py-20">
+                <div
+                    className="w-full bg-ink aspect-[1287/172]"
+                    role="img"
+                    aria-label={siteConfig.name}
+                    style={{
+                        WebkitMaskImage: "url(/SnFLogo.png)",
+                        maskImage: "url(/SnFLogo.png)",
+                        WebkitMaskRepeat: "no-repeat",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskSize: "contain",
+                        maskSize: "contain",
+                    }}
+                />
+                <div className="mt-12 grid gap-10 md:grid-cols-12">
+                    <p className="md:col-span-5 text-lg text-muted-foreground max-w-sm">{t("footer.tagline")}</p>
+                    <nav className="md:col-span-3 flex flex-col gap-2">
+                        <Link to="/rules" className="hover:text-tomato transition-colors">{t("footer.rules")}</Link>
+                        <Link to="/faq" className="hover:text-tomato transition-colors">{t("footer.faq")}</Link>
+                    </nav>
+                    <nav className="md:col-span-4 flex flex-col gap-2">
+                        <a href={siteConfig.links.instagram} target="_blank" rel="noreferrer" className="hover:text-tomato transition-colors">Instagram</a>
+                        <a href={siteConfig.links.filmfreeway} target="_blank" rel="noreferrer" className="hover:text-tomato transition-colors">FilmFreeway</a>
+                        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-tomato transition-colors">{siteConfig.contact.email}</a>
+                    </nav>
                 </div>
-
-                <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
+                <div className="mt-14 pt-6 border-t border-ink/15 flex flex-col md:flex-row justify-between gap-3 label text-muted-foreground">
+                    <p>&copy; {new Date().getFullYear()} {siteConfig.name}</p>
                     <p>
-                        &copy; {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
-                    </p>
-                    <p>
-                        {t('footer.builtBy')}{" "}
-                        <a
-                            href="https://souts.studio"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="font-medium underline underline-offset-4 hover:text-primary transition-colors"
-                        >
+                        {t("footer.organizedBy")}{" "}
+                        <a href={siteConfig.links.souts} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4 hover:text-tomato transition-colors">
                             SOUTS
                         </a>
                     </p>

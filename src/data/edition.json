@@ -1,0 +1,9 @@
+{
+    "year": 2027,
+    "dates": [
+        { "id": "open", "es": "15 ENE", "en": "JAN 15" },
+        { "id": "close", "es": "1 MAR", "en": "MAR 1" },
+        { "id": "selection", "es": "20 MAR", "en": "MAR 20" },
+        { "id": "festival", "es": "1 y 2 ABR", "en": "APR 1-2" }
+    ]
+}

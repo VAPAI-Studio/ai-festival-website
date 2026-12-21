@@ -1,129 +1,99 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X, Globe } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { siteConfig } from "../config/site";
 import { useTranslation } from "react-i18next";
+
+const logoMask = {
+    WebkitMaskImage: "url(/SnFLogo.png)",
+    maskImage: "url(/SnFLogo.png)",
+    WebkitMaskRepeat: "no-repeat",
+    maskRepeat: "no-repeat",
+    WebkitMaskPosition: "left center",
+    maskPosition: "left center",
+    WebkitMaskSize: "contain",
+    maskSize: "contain",
+} as const;
 
 export function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const location = useLocation();
     const navigate = useNavigate();
     const { t, i18n } = useTranslation();
+    const isEs = i18n.language?.startsWith("es");
 
-    const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-
-    const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-        if (href.startsWith("/#")) {
-            e.preventDefault();
-            const id = href.replace("/#", "");
-
-            if (location.pathname !== "/") {
-                navigate("/");
-                setTimeout(() => {
-                    const element = document.getElementById(id);
-                    if (element) {
-                        element.scrollIntoView({ behavior: "smooth" });
-                    }
-                }, 100);
-            } else {
-                const element = document.getElementById(id);
-                if (element) {
-                    element.scrollIntoView({ behavior: "smooth" });
-                }
-            }
-            setIsMenuOpen(false);
+    const goTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+        e.preventDefault();
+        setIsMenuOpen(false);
+        const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        if (location.pathname !== "/") {
+            navigate("/");
+            setTimeout(scroll, 120);
+        } else {
+            scroll();
         }
     };
 
-    const toggleLanguage = () => {
-        const newLang = i18n.language === 'en' ? 'es' : 'en';
-        i18n.changeLanguage(newLang);
-    };
-
     const navigation = [
-        { name: t('nav.awards'), href: "/#awards" },
-        { name: t('nav.gallery'), href: "/#gallery" },
-        { name: t('nav.films'), href: "/#films" },
-        { name: t('nav.speakers'), href: "/#speakers" },
-        { name: t('nav.jury'), href: "/#jury" },
+        { name: t("nav.edition"), id: "edition" },
+        { name: t("nav.awards"), id: "awards" },
+        { name: t("nav.films"), id: "films" },
+        { name: t("nav.gallery"), id: "gallery" },
+        { name: t("nav.jury"), id: "jury" },
     ];
 
+    const langButton = (
+        <button
+            onClick={() => i18n.changeLanguage(isEs ? "en" : "es")}
+            className="label px-2 py-1 hover:text-tomato transition-colors"
+            aria-label={isEs ? "Switch to English" : "Cambiar a español"}
+        >
+            {isEs ? "EN" : "ES"}
+        </button>
+    );
+
     return (
-        <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-black/90 backdrop-blur-md supports-[backdrop-filter]:bg-black/60">
-            <div className="container mx-auto flex h-16 items-center justify-between px-4">
-                <Link to="/" className="flex items-center gap-2" aria-label={siteConfig.name}>
-                    <span
-                        className="block h-7 w-52 bg-gradient-to-r from-orange-500 to-orange-300"
-                        style={{
-                            WebkitMaskImage: "url(/SnFLogo.png)",
-                            maskImage: "url(/SnFLogo.png)",
-                            WebkitMaskRepeat: "no-repeat",
-                            maskRepeat: "no-repeat",
-                            WebkitMaskPosition: "center",
-                            maskPosition: "center",
-                            WebkitMaskSize: "contain",
-                            maskSize: "contain",
-                        }}
-                    />
+        <header className="sticky top-0 z-50 w-full border-b border-ink/15 bg-bone/90 backdrop-blur-md">
+            <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-4 md:px-8">
+                <Link to="/" aria-label={siteConfig.name} className="shrink-0">
+                    <span className="block h-6 w-44 bg-ink" style={logoMask} />
                 </Link>
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex gap-6 items-center">
+                <nav className="hidden lg:flex gap-7 items-center">
                     {navigation.map((item) => (
-                        <a
-                            key={item.name}
-                            href={item.href}
-                            className="text-sm font-medium text-foreground transition-colors hover:text-primary cursor-pointer"
-                            onClick={(e) => handleNavClick(e, item.href)}
-                        >
+                        <a key={item.id} href={`/#${item.id}`} onClick={(e) => goTo(e, item.id)} className="text-sm font-medium hover:text-tomato transition-colors">
                             {item.name}
                         </a>
                     ))}
-
-                    <button
-                        onClick={toggleLanguage}
-                        className="p-2 text-foreground hover:text-primary transition-colors flex items-center gap-1 text-sm font-medium"
-                        aria-label="Toggle language"
-                    >
-                        <Globe className="w-4 h-4" />
-                        {i18n.language === 'en' ? 'ES' : 'EN'}
-                    </button>
                 </nav>
 
-                {/* Mobile Menu Toggle */}
-                <div className="flex items-center gap-4 md:hidden">
-                    <button
-                        onClick={toggleLanguage}
-                        className="p-2 text-foreground hover:text-primary transition-colors flex items-center gap-1 text-sm font-medium"
-                        aria-label="Toggle language"
+                <div className="flex items-center gap-2 md:gap-4">
+                    {langButton}
+                    <a
+                        href={siteConfig.links.filmfreeway}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hidden sm:inline-block rounded-full bg-ink text-bone px-4 py-2 text-sm font-medium hover:bg-tomato transition-colors"
                     >
-                        <Globe className="w-4 h-4" />
-                        {i18n.language === 'en' ? 'ES' : 'EN'}
-                    </button>
-                    <button
-                        className="p-2 text-foreground"
-                        onClick={toggleMenu}
-                        aria-label="Toggle menu"
-                    >
+                        {t("nav.cta")}
+                    </a>
+                    <button className="p-2 lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Menu" aria-expanded={isMenuOpen}>
                         {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                     </button>
                 </div>
             </div>
 
-            {/* Mobile Nav */}
             {isMenuOpen && (
-                <div className="absolute top-16 left-0 w-full bg-black/95 border-b border-white/10 p-4 md:hidden flex flex-col space-y-4">
+                <nav className="absolute top-16 left-0 w-full bg-bone border-b border-ink/15 px-4 py-6 lg:hidden flex flex-col gap-4">
                     {navigation.map((item) => (
-                        <a
-                            key={item.name}
-                            href={item.href}
-                            className="text-sm font-medium text-foreground transition-colors hover:text-primary cursor-pointer"
-                            onClick={(e) => handleNavClick(e, item.href)}
-                        >
+                        <a key={item.id} href={`/#${item.id}`} onClick={(e) => goTo(e, item.id)} className="text-2xl font-semibold tracking-tight">
                             {item.name}
                         </a>
                     ))}
-                </div>
+                    <a href={siteConfig.links.filmfreeway} target="_blank" rel="noreferrer" className="mt-2 self-start rounded-full bg-ink text-bone px-5 py-2.5 font-medium">
+                        {t("nav.cta")}
+                    </a>
+                </nav>
             )}
         </header>
     );

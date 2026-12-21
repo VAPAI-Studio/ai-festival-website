@@ -1,35 +1,45 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", sans-serif;
-  --font-heading: "Space Grotesk", sans-serif;
-  --font-display: "Syne", sans-serif;
+  --font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
 
-  /* Vibrant Primary - Electric Blue/Cyan */
-  --color-primary: #06b6d4;
-  --color-primary-foreground: #ffffff;
+  /* Papel y tinta: salen del logo (tinta azul noche sobre óvalo hueso) */
+  --color-bone: #faf2e9;
+  --color-paper: #f1e6d8;
+  --color-ink: #0f151c;
 
-  /* Accent - Cyan-100/White */
-  --color-accent: #cffafe;
-  --color-accent-foreground: #000000;
+  /* Colores de los palitos */
+  --color-tomato: #ff3836;
+  --color-sky: #7f9bc8;
+  --color-sun: #f5b942;
+  --color-mint: #23be91;
 
-  --color-background: #0a0a0a;
-  --color-foreground: #ededed;
+  --color-primary: #ff3836;
+  --color-primary-foreground: #faf2e9;
+  --color-accent: #7f9bc8;
+  --color-accent-foreground: #faf2e9;
+  --color-background: #faf2e9;
+  --color-foreground: #0f151c;
+  --color-muted-foreground: rgb(15 21 28 / 0.66);
+  --color-input: rgb(15 21 28 / 0.3);
+  --color-ring: #7f9bc8;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--color-background);
-  background-image: radial-gradient(circle at 50% 0%,
-      rgba(6, 182, 212, 0.15) 0%,
-      rgba(6, 182, 212, 0.05) 25%,
-      transparent 60%);
-  background-attachment: fixed;
-  color: var(--color-foreground);
-  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bone);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
@@ -41,17 +51,54 @@ h4,
 h5,
 h6 {
   font-family: var(--font-heading);
-  /* RGB Offset Effect driven by --scroll-velocity (Vertical) */
-  text-shadow:
-    0 calc(var(--scroll-velocity, 0px) * -1) 0 rgba(255, 0, 0, 0.7),
-    0 calc(var(--scroll-velocity, 0px)) 0 rgba(0, 255, 255, 0.7);
-  transition: text-shadow 0.1s ease-out;
+  letter-spacing: -0.035em;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 3px;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Etiqueta chica en mono: fechas, numeración, rótulos */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  /* El óvalo del logo, reutilizado para retratos y sellos */
+  .egg {
+    border-radius: 50%;
+  }
+}
+
+/* Secciones en negativo: tinta de fondo, hueso encima */
+.on-ink {
+  background-color: var(--color-ink);
+  color: var(--color-bone);
+  --color-muted-foreground: rgb(250 242 233 / 0.66);
+}
+
+/* Un palito como separador */
+.stick-rule {
+  height: 6px;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg,
+      transparent 0 18%, var(--stick-band, #faf2e9) 18% 20%, transparent 20% 23%, var(--stick-band, #faf2e9) 23% 25%,
+      transparent 25% 75%, var(--stick-band, #faf2e9) 75% 77%, transparent 77% 80%, var(--stick-band, #faf2e9) 80% 82%, transparent 82%),
+    var(--stick, #ff3836);
 }
 
 .marquee-viewport {
@@ -68,4 +115,10 @@ h6 {
 .marquee-track {
   width: max-content;
   will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

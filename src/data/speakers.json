@@ -3,7 +3,6 @@
         "id": "felipeMachado",
         "name": "Felipe Machado",
         "image": "/images/speakers/felipe_machado.jpg",
-        "imagePosition": "center",
-        "tint": "rgba(56, 189, 248, 0.18)"
+        "imagePosition": "center"
     }
 ]

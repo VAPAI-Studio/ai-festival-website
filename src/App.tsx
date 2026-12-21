@@ -6,7 +6,6 @@ import { Footer } from "./components/Footer";
 import { Home } from "./pages/Home";
 import { Submit } from "./pages/Submit";
 
-import { ScrollRGB } from "./components/effects/ScrollRGB";
 
 import { Rules } from "./pages/Rules";
 import { FAQ } from "./pages/FAQ";
@@ -15,7 +14,6 @@ function App() {
   return (
     <HelmetProvider>
       <HashRouter>
-        <ScrollRGB />
         <div className="flex min-h-screen flex-col overflow-x-hidden">
           <Header />
           <main className="flex-1">
