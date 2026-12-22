@@ -556,6 +556,38 @@
             "close": "Close",
             "prev": "Previous",
             "next": "Next"
-        }
+        },
+        "next": {
+            "kicker": "2027 edition",
+            "title": "What’s new, we’ll announce soon.",
+            "body": "The selection, jury, speakers and program of the second edition will be announced over the coming months. For now, these are the dates.",
+            "soon": "Coming soon",
+            "dates": [
+                [
+                    "Jan 15",
+                    "Open call opens"
+                ],
+                [
+                    "Mar 1",
+                    "Open call closes"
+                ],
+                [
+                    "Mar 20",
+                    "Official selection"
+                ],
+                [
+                    "Apr 1–2",
+                    "Festival in Montevideo"
+                ]
+            ],
+            "follow": "Follow on Instagram"
+        },
+        "archive": {
+            "kicker": "Archive",
+            "title": "This was 2026.",
+            "body": "Everything below is from the first edition: May 28–29, 2026 at Life Cinemas Alfabeta, Montevideo.",
+            "stamp": "2026 edition"
+        },
+        "nav27": "2027"
     }
 }

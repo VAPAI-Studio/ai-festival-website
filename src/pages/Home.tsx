@@ -27,11 +27,11 @@ function loadImage(src: string) {
   });
 }
 
-function Headline({ id, title }: { id?: string; title: string }) {
+function Headline({ id, title, stamp }: { id?: string; title: string; stamp: string }) {
   return (
     <div className="headline">
       <h2 id={id}>{title}</h2>
-      <span className="stamp">2026</span>
+      <span className="stamp">{stamp}</span>
     </div>
   );
 }
@@ -46,6 +46,8 @@ export function Home() {
   );
   const tape = t("f27.tape", { returnObjects: true }) as string[];
   const tapeLine = Array.isArray(tape) ? [...tape, ...tape] : [];
+  const nextDatesRaw = t("f27.next.dates", { returnObjects: true });
+  const nextDates = Array.isArray(nextDatesRaw) ? (nextDatesRaw as [string, string][]) : [];
 
   // ---- Viewer: one lightbox for posters, winners and photos ----
   const viewerRef = useRef<HTMLDialogElement>(null);
@@ -286,10 +288,43 @@ export function Home() {
         </div>
       </section>
 
+      <section className="sec next27" id="edition27">
+        <div className="next-copy">
+          <span className="lbl">{t("f27.next.kicker")}</span>
+          <h2>{t("f27.next.title")}</h2>
+          <p className="blurb">{t("f27.next.body")}</p>
+          <ol className="steps">
+            {nextDates.map(([date, what]) => (
+              <li key={date}>
+                <strong>{date}</strong>
+                <span>{what}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="choices">
+            <button className="cta" onClick={() => openDialog("openCall")}>{t("f27.hero.openCall")}</button>
+            <a className="cta light" href={siteConfig.links.instagram} target="_blank" rel="noopener">{t("f27.next.follow")}</a>
+          </div>
+        </div>
+        <div className="next-art">
+          <img src="/brand/curtain.webp" alt="" loading="lazy" />
+          <span className="soon">{t("f27.next.soon")}</span>
+        </div>
+      </section>
+
+      <section className="archive" id="archive">
+        <img src="/brand/archive.webp" alt="" loading="lazy" />
+        <div>
+          <span className="lbl">{t("f27.archive.kicker")} · 2026</span>
+          <h2>{t("f27.archive.title")}</h2>
+          <p className="blurb">{t("f27.archive.body")}</p>
+        </div>
+      </section>
+
       <section className="sec" id="films">
         <div className="filmtop">
           <div>
-            <Headline title={t("f27.films.title")} />
+            <Headline title={t("f27.films.title")} stamp={t("f27.archive.stamp")} />
             <p className="blurb">{t("f27.films.blurb")}</p>
           </div>
           <div className="pose seated" />
@@ -322,7 +357,7 @@ export function Home() {
       </section>
 
       <section className="sec" id="awards">
-        <Headline title={t("f27.awards.title")} />
+        <Headline title={t("f27.awards.title")} stamp={t("f27.archive.stamp")} />
         <p className="blurb">{t("f27.awards.blurb")}</p>
         <div className="awards">
           {winnersData.map((w, i) => (
@@ -350,7 +385,7 @@ export function Home() {
       </section>
 
       <section className="sec" id="gallery">
-        <Headline title={t("f27.gallery.title")} />
+        <Headline title={t("f27.gallery.title")} stamp={t("f27.archive.stamp")} />
         <p className="blurb">{t("f27.gallery.blurb")}</p>
         <div className="photos">
           {photos.map((p, i) => (
@@ -362,7 +397,7 @@ export function Home() {
       </section>
 
       <section className="sec" id="speakers">
-        <Headline title={t("f27.speakers.title")} />
+        <Headline title={t("f27.speakers.title")} stamp={t("f27.archive.stamp")} />
         <article className="featured">
           <img loading="lazy" src={speaker.image} alt={speaker.name} />
           <div>
@@ -374,7 +409,7 @@ export function Home() {
       </section>
 
       <section className="sec" id="jury">
-        <Headline title={t("f27.jury.title")} />
+        <Headline title={t("f27.jury.title")} stamp={t("f27.archive.stamp")} />
         <div className="jurors">
           {jury.map((j) => (
             <article key={j.id}>
@@ -387,7 +422,7 @@ export function Home() {
       </section>
 
       <section className="sec" id="sponsors">
-        <Headline title={t("f27.sponsors.title")} />
+        <Headline title={t("f27.sponsors.title")} stamp={t("f27.archive.stamp")} />
         <div className="tiers">
           {TIERS.map((tier) => (
             <div className="tier" key={tier}>

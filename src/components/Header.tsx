@@ -4,6 +4,7 @@ import { Logo } from "./f27/Logo";
 import { openDialog, useGoTo } from "../lib/f27";
 
 const SECTIONS = [
+  ["edition27", "f27.nav27"],
   ["films", "f27.nav.films"],
   ["awards", "f27.nav.winners"],
   ["gallery", "f27.nav.gallery"],

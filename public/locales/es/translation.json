@@ -556,6 +556,38 @@
             "close": "Cerrar",
             "prev": "Anterior",
             "next": "Siguiente"
-        }
+        },
+        "next": {
+            "kicker": "Edición 2027",
+            "title": "Lo nuevo lo anunciamos pronto.",
+            "body": "La selección, el jurado, los ponentes y el programa de la segunda edición se van a anunciar en los próximos meses. Por ahora, estas son las fechas.",
+            "soon": "Próximamente",
+            "dates": [
+                [
+                    "15 ene",
+                    "Abre la convocatoria"
+                ],
+                [
+                    "1 mar",
+                    "Cierra la convocatoria"
+                ],
+                [
+                    "20 mar",
+                    "Selección oficial"
+                ],
+                [
+                    "1 y 2 abr",
+                    "Festival en Montevideo"
+                ]
+            ],
+            "follow": "Seguir en Instagram"
+        },
+        "archive": {
+            "kicker": "Archivo",
+            "title": "Así fue 2026.",
+            "body": "Todo lo que sigue es de la primera edición: 28 y 29 de mayo de 2026 en Life Cinemas Alfabeta, Montevideo.",
+            "stamp": "Edición 2026"
+        },
+        "nav27": "2027"
     }
 }
