@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { siteConfig } from "../config/site";
 import partnersData from "../data/partners.json";
@@ -67,22 +67,19 @@ export function Home() {
     setView({ group, index });
     if (!viewerRef.current?.open) viewerRef.current?.showModal();
   };
-  const step = useCallback(
-    (delta: number) =>
-      setView((v) => (v ? { ...v, index: (v.index + delta + GROUP_SIZE[v.group]) % GROUP_SIZE[v.group] } : v)),
-    [],
-  );
+  const step = (delta: number) =>
+    setView((v) => (v ? { ...v, index: (v.index + delta + GROUP_SIZE[v.group]) % GROUP_SIZE[v.group] } : v));
   const shown = view ? items[view.group][view.index] : null;
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (!viewerRef.current?.open) return;
-      if (e.key === "ArrowLeft") step(-1);
-      if (e.key === "ArrowRight") step(1);
+      const delta = e.key === "ArrowLeft" ? -1 : e.key === "ArrowRight" ? 1 : 0;
+      if (delta) setView((v) => (v ? { ...v, index: (v.index + delta + GROUP_SIZE[v.group]) % GROUP_SIZE[v.group] } : v));
     };
     document.addEventListener("keydown", key);
     return () => document.removeEventListener("keydown", key);
-  }, [step]);
+  }, []);
 
   const touchStart = useRef(0);
 
@@ -240,10 +237,8 @@ export function Home() {
           <div className="copy">
             <div className="credits">
               <a href={siteConfig.links.souts} target="_blank" rel="noopener">
-                <img src="/images/sponsors/sideoutsticks.png" alt="SOUTS" />
+                <img src="/brand/souts.png" alt="SOUTS" />
               </a>
-              <span>{t("f27.hero.together")}</span>
-              <img src="/images/sponsors/life.png" alt="Life Cinemas Cultural Alfabeta" />
               <span>{t("f27.hero.present")}</span>
             </div>
             <h1 aria-label="Sticks n’ Festival 2027">
