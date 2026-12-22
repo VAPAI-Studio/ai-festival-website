@@ -450,7 +450,9 @@
             "openCall": "Convocatoria",
             "attend": "Quiero ir",
             "snap": "¡Clic!",
-            "print": "Montevideo ’26"
+            "print": "Montevideo ’26",
+            "ff": "Convocatoria en FilmFreeway",
+            "ig": "@sticksnfestival en Instagram"
         },
         "tape": [
             "Cortometrajes",

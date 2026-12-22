@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Logo } from "./f27/Logo";
 import { openDialog, useGoTo } from "../lib/f27";
+import { siteConfig } from "../config/site";
 
 const SECTIONS = [
   ["edition27", "f27.nav27"],
@@ -51,6 +52,9 @@ export function Header() {
         <button onClick={() => openDialog("visit")}>{t("f27.nav.visit")}</button>
       </nav>
       <div className="f27-right">
+        <a className="iglink" href={siteConfig.links.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+          <i className="ig" aria-hidden="true" />
+        </a>
         <button
           className="language"
           aria-label={t("f27.nav.switchLang")}

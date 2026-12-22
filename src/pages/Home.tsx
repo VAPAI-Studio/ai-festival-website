@@ -266,6 +266,16 @@ export function Home() {
                 <span>{t("f27.hero.attend")}</span>
               </button>
             </div>
+            <div className="outlinks">
+              <a href={siteConfig.links.filmfreeway} target="_blank" rel="noopener">
+                <i className="ff" aria-hidden="true">FF</i>
+                {t("f27.hero.ff")}
+              </a>
+              <a href={siteConfig.links.instagram} target="_blank" rel="noopener">
+                <i className="ig" aria-hidden="true" />
+                {t("f27.hero.ig")}
+              </a>
+            </div>
           </div>
         </div>
         <div className="tape" aria-hidden="true">

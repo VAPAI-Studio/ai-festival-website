@@ -118,6 +118,15 @@
 .f27 .instant img { display: block; width: 100%; aspect-ratio: 1.45; height: auto; object-fit: cover; }
 .f27 .instant span { font: clamp(11px, 1.08vw, 22px)/1.6 var(--mono); }
 
+/* Outbound links: FilmFreeway and Instagram */
+.f27 .outlinks { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: clamp(18px, 1.8vw, 32px); font-weight: 700; font-size: clamp(14px, 1.05vw, 20px); letter-spacing: -.02em; }
+.f27 .outlinks a { display: inline-flex; align-items: center; gap: 9px; text-decoration: underline; text-underline-offset: 4px; }
+.f27 .ig { width: 1.15em; height: 1.15em; border: 2px solid; border-radius: 30%; position: relative; display: inline-block; flex: none; }
+.f27 .ig::before { content: ''; position: absolute; inset: 24%; border: 2px solid; border-radius: 50%; }
+.f27 .ig::after { content: ''; position: absolute; width: 3px; height: 3px; top: 12%; right: 12%; background: currentColor; border-radius: 50%; }
+.f27 .ff { font: 700 .62em/1 var(--mono); font-style: normal; border: 2px solid; border-radius: 5px; padding: .28em .3em; letter-spacing: 0; }
+.f27 .iglink { display: inline-flex; font-size: 20px; }
+
 /* Moving strip */
 .f27 .tape { width: 100%; overflow: hidden; background: var(--alt); border-block: 2px solid; font: 700 clamp(22px, 2.1vw, 52px) var(--gro);
   letter-spacing: -.045em; padding: .45em 0; line-height: 1.2; }
@@ -262,6 +271,7 @@ body:has(dialog[open]) { overflow: hidden; }
   .f27-hero .details { order: 4; margin-top: 9px; gap: 3.4vw; font-size: clamp(13px, 3.5vw, 17px); flex-wrap: wrap; justify-content: center; }
   .f27-hero .choices { order: 5; margin-top: 21px; justify-content: center; }
   .f27-hero .choices .cta { font-size: clamp(14px, 3.85vw, 19px); padding: .96em 1.3em; gap: 9px; }
+  .f27-hero .outlinks { order: 6; justify-content: center; font-size: 14px; }
   .f27 .snapper { width: min(89%, calc(clamp(174px, 32svh, 64vw) * 1.268)); height: auto; }
   .f27 .rig { height: auto; }
   .f27 .meet { bottom: 5%; right: 6%; font-size: 15px; padding: .5em .9em; box-shadow: 2px 2px; }
