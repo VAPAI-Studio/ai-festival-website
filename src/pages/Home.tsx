@@ -17,6 +17,7 @@ type Shown = { src: string; alt: string; caption: string; film: number };
 
 const TIERS = ["Gold", "Silver", "Apoya", "Media Partners", "Organiza", "Socios"];
 const STORAGE_KEY = "sticks-postcard-2027";
+const GROUP_SIZE: Record<"f" | "w" | "g", number> = { f: filmsData.length, w: winnersData.length, g: galleryData.length };
 
 function loadImage(src: string) {
   return new Promise<HTMLImageElement>((resolve, reject) => {
@@ -68,8 +69,8 @@ export function Home() {
   };
   const step = useCallback(
     (delta: number) =>
-      setView((v) => (v ? { ...v, index: (v.index + delta + items[v.group].length) % items[v.group].length } : v)),
-    [items],
+      setView((v) => (v ? { ...v, index: (v.index + delta + GROUP_SIZE[v.group]) % GROUP_SIZE[v.group] } : v)),
+    [],
   );
   const shown = view ? items[view.group][view.index] : null;
 
