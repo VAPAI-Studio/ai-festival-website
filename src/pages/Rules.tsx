@@ -1,117 +1,71 @@
-
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { siteConfig } from "../config/site";
+
+type Pair = [string, string];
 
 export function Rules() {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
+  const list = <T,>(key: string) => {
+    const v = t(key, { returnObjects: true });
+    return Array.isArray(v) ? (v as T[]) : [];
+  };
 
-    return (
-        <div className="flex flex-col min-h-screen">
-            {/* Hero Section */}
-            <section className="relative h-[50vh] flex items-center justify-center overflow-hidden">
-                <div className="container mx-auto px-4 md:px-6 relative z-10 text-center space-y-8 pointer-events-none">
-                    <div className="space-y-4">
-                        <h1 className="text-4xl md:text-6xl font-bold tracking-tighter text-ink">
-                            {t('rules.title')}
-                        </h1>
-                    </div>
-                </div>
-            </section>
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
-            {/* Content Section */}
-            <section className="py-24">
-                <div className="container mx-auto px-4 md:px-6 max-w-4xl space-y-16">
+  return (
+    <div className="home rules27">
+      <section className="sec">
+        <span className="lbl">{t("f27.rules.kicker")}</span>
+        <h1>{t("f27.rules.title")}</h1>
+        <p className="blurb">{t("f27.rules.intro")}</p>
+        <a href={siteConfig.links.filmfreeway} className="cta" target="_blank" rel="noopener">{t("f27.rules.cta")}</a>
+      </section>
 
-                    {/* Eligibility */}
-                    <div className="space-y-6">
-                        <h2 className="text-3xl font-bold text-primary">{t('rules.eligibility.title')}</h2>
-                        <div className="space-y-4 text-muted-foreground">
-                            <p>{t('rules.eligibility.intro')}</p>
-                            <ul className="space-y-3 pl-6">
-                                {(t('rules.eligibility.items', { returnObjects: true }) as string[]).map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2">
-                                        <span className="text-primary mt-1">•</span>
-                                        <span dangerouslySetInnerHTML={{ __html: item }} />
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-
-                    {/* Categories */}
-                    <div className="space-y-6">
-                        <h2 className="text-3xl font-bold text-primary">{t('rules.categories.title')}</h2>
-                        <div className="space-y-6 text-muted-foreground">
-                            <div className="border-l-2 border-primary/50 pl-6 space-y-2">
-                                <h3 className="text-xl font-semibold text-ink">{t('rules.categories.aiShort.title')}</h3>
-                                <p>{t('rules.categories.aiShort.description')}</p>
-                            </div>
-                            <div className="border-l-2 border-primary/50 pl-6 space-y-2">
-                                <h3 className="text-xl font-semibold text-ink">{t('rules.categories.experimental.title')}</h3>
-                                <p>{t('rules.categories.experimental.description')}</p>
-                            </div>
-
-                            <div className="border-l-2 border-primary/50 pl-6 space-y-2">
-                                <h3 className="text-xl font-semibold text-ink">{t('rules.categories.musicVideo.title')}</h3>
-                                <p>{t('rules.categories.musicVideo.description')}</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Selection Criteria */}
-                    <div className="space-y-6">
-                        <h2 className="text-3xl font-bold text-primary">{t('rules.criteria.title')}</h2>
-                        <div className="space-y-4 text-muted-foreground">
-                            <p>{t('rules.criteria.intro')}</p>
-                            <ul className="space-y-3 pl-6">
-                                {(t('rules.criteria.items', { returnObjects: true }) as string[]).map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2">
-                                        <span className="text-primary mt-1">•</span>
-                                        <span dangerouslySetInnerHTML={{ __html: item }} />
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-
-                    {/* Submission Process */}
-                    <div className="space-y-6">
-                        <h2 className="text-3xl font-bold text-primary">{t('rules.process.title')}</h2>
-                        <div className="space-y-4 text-muted-foreground">
-                            <ol className="space-y-3 pl-6 list-decimal">
-                                {(t('rules.process.items', { returnObjects: true }) as string[]).map((item, i) => (
-                                    <li key={i}>
-                                        <span dangerouslySetInnerHTML={{ __html: item }} />
-                                    </li>
-                                ))}
-                            </ol>
-                        </div>
-                    </div>
-
-                    {/* Terms & Conditions */}
-                    <div className="space-y-6">
-                        <h2 className="text-3xl font-bold text-primary">{t('rules.terms.title')}</h2>
-                        <div className="space-y-4 text-muted-foreground">
-                            <ul className="space-y-3 pl-6">
-                                {(t('rules.terms.items', { returnObjects: true }) as string[]).map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2">
-                                        <span className="text-primary mt-1">•</span>
-                                        <span>{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                    </div>
-
-                    {/* Contact */}
-                    <div className="space-y-6 bg-ink/5 p-8 rounded-xl border border-ink/15">
-                        <h2 className="text-2xl font-bold text-primary">{t('rules.contact.title')}</h2>
-                        <p className="text-muted-foreground">
-                            <span dangerouslySetInnerHTML={{ __html: t('rules.contact.text') }} />
-                        </p>
-                    </div>
-
-                </div>
-            </section>
+      <section className="sec rules-grid">
+        <div>
+          <h2>{t("f27.rules.datesTitle")}</h2>
+          <dl className="pairs">
+            {list<Pair>("f27.rules.dates").map(([when, what]) => (
+              <div key={when}>
+                <dt>{when}</dt>
+                <dd>{what}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-    );
+        <div>
+          <h2>{t("f27.rules.prizesTitle")}</h2>
+          <dl className="pairs">
+            {list<Pair>("f27.rules.prizes").map(([name, prize]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{prize}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="sec">
+        <h2>{t("f27.rules.rulesTitle")}</h2>
+        <ol className="rulelist">
+          {list<string>("f27.rules.rules").map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="sec">
+        <h2>{t("f27.rules.howTitle")}</h2>
+        <p className="blurb">{t("f27.rules.how")}</p>
+        <a href={siteConfig.links.filmfreeway} className="cta" target="_blank" rel="noopener">{t("f27.rules.cta")}</a>
+        <p className="blurb">
+          {t("f27.rules.questions")} <a className="textlink" href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+        </p>
+      </section>
+    </div>
+  );
 }

@@ -537,7 +537,7 @@
             "openCall": "Convocatoria 2027",
             "winners": "Ganadores 2026",
             "selection": "Selección 2026",
-            "rules": "Bases 2026",
+            "rules": "Bases 2027",
             "faq": "Preguntas frecuentes 2026",
             "connect": "Contacto",
             "organized": "Organiza SOUTS"
@@ -604,6 +604,66 @@
             "body": "Todo lo que sigue es de la primera edición: 28 y 29 de mayo de 2026 en Life Cinemas Alfabeta, Montevideo.",
             "stamp": "Edición 2026"
         },
-        "nav27": "2027"
+        "nav27": "2027",
+        "rules": {
+            "kicker": "Convocatoria 2027",
+            "title": "Bases 2027",
+            "intro": "Sticks n’ Festival vuelve a Montevideo el 1 y 2 de abril de 2027. Estas son las bases de la convocatoria internacional, las mismas que figuran en FilmFreeway.",
+            "datesTitle": "Fechas",
+            "dates": [
+                [
+                    "15 de enero de 2027",
+                    "Abre la convocatoria"
+                ],
+                [
+                    "31 de enero de 2027",
+                    "Cierra la tarifa early bird"
+                ],
+                [
+                    "1 de marzo de 2027",
+                    "Cierra la convocatoria"
+                ],
+                [
+                    "20 de marzo de 2027",
+                    "Se comunica la selección oficial"
+                ],
+                [
+                    "1 y 2 de abril de 2027",
+                    "Festival en Cultural Alfabeta, Montevideo"
+                ]
+            ],
+            "prizesTitle": "Premios",
+            "prizes": [
+                [
+                    "Mejor cortometraje",
+                    "USD 2.500"
+                ],
+                [
+                    "Mejor corto uruguayo",
+                    "Premio a anunciar"
+                ],
+                [
+                    "Menciones especiales",
+                    "Diplomas para películas destacadas"
+                ]
+            ],
+            "rulesTitle": "Requisitos",
+            "rules": [
+                "La película tiene que usar inteligencia artificial como herramienta central en al menos una etapa de la producción: guion, generación de imagen, generación de video, edición, diseño de sonido, VFX o posproducción.",
+                "Duración: mínimo 3 y máximo 15 minutos, con créditos.",
+                "Pueden participar películas terminadas después del 1 de junio de 2026. El formulario también pide una fecha de finalización de menos de un año.",
+                "Se aceptan todos los géneros y formatos: ficción, experimental, videoclip, documental o ensayo.",
+                "Las películas en otros idiomas que no sean español o inglés tienen que incluir subtítulos en español. Si la película queda seleccionada, el festival se encarga de hacerlos sin costo.",
+                "Al postular, los realizadores autorizan a Sticks n’ Festival a proyectar la obra seleccionada durante el festival y a usar fragmentos e imágenes para su promoción.",
+                "Quien postula tiene que tener los derechos de todo el contenido de la película.",
+                "Se puede postular más de una película por realizador. Cada una va en una postulación separada.",
+                "Los seleccionados reciben un aviso por correo. Las decisiones de selección del festival son definitivas.",
+                "Desde 2027 Sticks n’ Festival suma una sección itinerante. La organización va a pedir autorización para las proyecciones internacionales."
+            ],
+            "howTitle": "Cómo postular",
+            "how": "Todas las postulaciones se hacen en FilmFreeway, donde también figuran las tarifas.",
+            "cta": "Postular en FilmFreeway",
+            "questions": "¿Dudas? Escribinos a"
+        }
     }
 }

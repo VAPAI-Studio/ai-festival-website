@@ -368,6 +368,21 @@ body:has(dialog[open]) { overflow: hidden; }
   .f27 .archive h2 { font-size: clamp(44px, 13vw, 80px); }
 }
 
+/* Rules page */
+.f27 .rules27 h1 { font: 700 clamp(52px, 7.4vw, 170px)/1 var(--gro); letter-spacing: -.085em; margin: .2em 0 0; }
+.f27 .rules27 .cta { margin-top: clamp(24px, 2.4vw, 44px); }
+.f27 .rules27 h2 { font-size: clamp(36px, 4vw, 90px); }
+.f27 .rules-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5vw; }
+.f27 .pairs { margin: 2vw 0 0; }
+.f27 .pairs > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px; padding: 14px 0; border-top: 1.5px solid; }
+.f27 .pairs dt { font: 700 clamp(17px, 1.35vw, 28px)/1.2 var(--gro); letter-spacing: -.04em; }
+.f27 .pairs dd { margin: 0; font-size: clamp(15px, 1.1vw, 22px); line-height: 1.35; }
+.f27 .rulelist { margin: 2.5vw 0 0; padding: 0; list-style: none; counter-reset: r; max-width: 70ch; }
+.f27 .rulelist li { counter-increment: r; display: grid; grid-template-columns: 3ch 1fr; gap: 12px; padding: 14px 0; border-top: 1.5px solid;
+  font-size: clamp(16px, 1.25vw, 24px); line-height: 1.4; letter-spacing: -.02em; }
+.f27 .rulelist li::before { content: counter(r); font: 400 .85em/1.6 var(--mono); }
+@media (max-width: 760px) { .f27 .rules-grid { grid-template-columns: 1fr; gap: 40px; } .f27 .pairs > div { grid-template-columns: 1fr; gap: 4px; } }
+
 /* Motion: small moves at rest, a 640 ms jump on press */
 @media (prefers-reduced-motion: no-preference) {
   .rig .spin, .rig .glint, .rig #eyes, .rig #rays, .rig .floor { transform-box: fill-box; transform-origin: center; }

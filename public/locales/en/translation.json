@@ -537,7 +537,7 @@
             "openCall": "2027 Open Call",
             "winners": "2026 Winners",
             "selection": "2026 Selection",
-            "rules": "2026 Rules & Terms",
+            "rules": "2027 Rules & Terms",
             "faq": "2026 FAQ",
             "connect": "Connect",
             "organized": "Organized by SOUTS"
@@ -604,6 +604,66 @@
             "body": "Everything below is from the first edition: May 28–29, 2026 at Life Cinemas Alfabeta, Montevideo.",
             "stamp": "2026 edition"
         },
-        "nav27": "2027"
+        "nav27": "2027",
+        "rules": {
+            "kicker": "2027 open call",
+            "title": "2027 Rules & Terms",
+            "intro": "Sticks n’ Festival returns to Montevideo on April 1–2, 2027. These are the rules for the international open call, the same ones listed on FilmFreeway.",
+            "datesTitle": "Dates",
+            "dates": [
+                [
+                    "January 15, 2027",
+                    "Open call opens"
+                ],
+                [
+                    "January 31, 2027",
+                    "Early bird rate ends"
+                ],
+                [
+                    "March 1, 2027",
+                    "Open call closes"
+                ],
+                [
+                    "March 20, 2027",
+                    "Official selection announced"
+                ],
+                [
+                    "April 1–2, 2027",
+                    "Festival at Cultural Alfabeta, Montevideo"
+                ]
+            ],
+            "prizesTitle": "Awards",
+            "prizes": [
+                [
+                    "Best Short Film",
+                    "USD 2,500"
+                ],
+                [
+                    "Best Uruguayan Short",
+                    "Prize to be announced"
+                ],
+                [
+                    "Special Mentions",
+                    "Diplomas for outstanding films"
+                ]
+            ],
+            "rulesTitle": "Requirements",
+            "rules": [
+                "Films must use artificial intelligence as a central tool in at least one stage of production: writing, image generation, video generation, editing, sound design, VFX or post-production.",
+                "Runtime: minimum 3 minutes and maximum 15 minutes, credits included.",
+                "Films completed after June 1, 2026 are eligible. The submission form also requires a completion date less than one year old.",
+                "All genres and formats are accepted: fiction, experimental, music video, documentary or essay.",
+                "Films in languages other than Spanish or English must include Spanish subtitles. If the film is selected, the festival will add them for free.",
+                "By submitting, filmmakers grant Sticks n’ Festival the right to screen the selected work during the festival and use clips and stills for promotion.",
+                "Submitters must hold the rights to all content in the film.",
+                "Filmmakers may submit more than one film. Each film needs a separate entry.",
+                "Selected filmmakers are notified by email. The festival’s selection decisions are final.",
+                "Starting in 2027, Sticks n’ Festival adds a traveling section. The organization will ask for permission before any international screening."
+            ],
+            "howTitle": "How to submit",
+            "how": "All submissions go through FilmFreeway, where the fees are also listed.",
+            "cta": "Submit on FilmFreeway",
+            "questions": "Questions? Write to"
+        }
     }
 }
