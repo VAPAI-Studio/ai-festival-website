@@ -428,5 +428,134 @@
             }
         ],
         "summary": "Recibimos 1.400 cortos de 91 países. Dieciocho llegaron a la pantalla grande y 331 personas los vieron en dos noches."
+    },
+    "f27": {
+        "nav": {
+            "films": "Películas",
+            "winners": "Ganadores",
+            "gallery": "Galería",
+            "speakers": "Ponentes",
+            "jury": "Jurado",
+            "visit": "Cómo ir",
+            "menu": "Menú",
+            "switchLang": "Cambiar a inglés"
+        },
+        "hero": {
+            "together": "junto a",
+            "present": "presentan",
+            "premiseA": "Si todo es posible,",
+            "premiseB": "¿qué te queda?",
+            "intro": "Festival Latinoamericano de IA Creativa",
+            "dates": "1 y 2 de abril de 2027",
+            "openCall": "Convocatoria",
+            "attend": "Quiero ir",
+            "snap": "¡Clic!",
+            "print": "Montevideo ’26"
+        },
+        "tape": [
+            "Cortometrajes",
+            "Charlas",
+            "Talleres",
+            "Montevideo",
+            "Segunda edición"
+        ],
+        "films": {
+            "title": "Películas seleccionadas",
+            "blurb": "Los 18 cortos de la primera edición. Elegí un afiche para crear una postal del festival.",
+            "outOfCompetition": "Fuera de competencia"
+        },
+        "postcard": {
+            "kicker": "Un recuerdo de Sticks n’ Festival",
+            "title": "¿Qué se te quedó grabado?",
+            "label": "Una línea para tu postal (opcional)",
+            "download": "Descargar postal",
+            "clear": "Borrar",
+            "private": "Tu elección queda solo en este navegador.",
+            "make": "Hacer mi postal",
+            "alt": "Mi postal",
+            "stuck": "LO QUE ME QUEDÓ",
+            "selection": "SELECCIÓN"
+        },
+        "awards": {
+            "title": "Ganadores",
+            "blurb": "En 2026 llegaron cerca de 1.400 obras de 91 países. Estas dos se llevaron los premios del jurado.",
+            "bestInternational": "Mejor película internacional con IA",
+            "bestUruguayan": "Mejor película uruguaya con IA",
+            "mentions": "Menciones"
+        },
+        "gallery": {
+            "title": "Galería del festival",
+            "blurb": "Dos noches en Life Cinemas, Montevideo.",
+            "fallback": "Galería del festival 2026",
+            "alts": [
+                "Noche de apertura en la sala",
+                "El presentador del festival en el escenario",
+                "Presentación AI, Craft, Scale",
+                "El público en Life Cinemas",
+                "Cajas de pop en el hall",
+                "Afiches de las películas en el hall",
+                "Invitados en el festival",
+                "Una conversación en el escenario",
+                "Entrega de premios"
+            ]
+        },
+        "speakers": {
+            "title": "Ponentes",
+            "role": "Director del estudio de IA · Silverside AI",
+            "bio": "El director creativo brasileño comenzó en el diseño de movimiento en MTV. En Silverside AI combina técnicas tradicionales e inteligencia artificial en proyectos para marcas como Coca-Cola, Google y Amazon."
+        },
+        "jury": {
+            "title": "Jurado",
+            "roles": {
+                "pabloCasacuberta": "Escritor y artista",
+                "florenciaFascioli": "Investigadora y docente",
+                "fernandoEpstein": "Cineasta y editor"
+            }
+        },
+        "sponsors": {
+            "title": "Patrocinadores",
+            "tiers": {
+                "Gold": "Oro",
+                "Silver": "Plata",
+                "Apoya": "Apoyan",
+                "Media Partners": "Medios",
+                "Organiza": "Organizan",
+                "Socios": "Socios"
+            },
+            "cta": "Quiero ser sponsor en 2027"
+        },
+        "return": {
+            "title": "Nos vemos en el cine.",
+            "blurb": "1 y 2 de abril de 2027 · Life Cinemas Cultural Alfabeta"
+        },
+        "footer": {
+            "place": "Life Cinemas · Cultural Alfabeta",
+            "directions": "Cómo llegar",
+            "festival": "El festival",
+            "openCall": "Convocatoria 2027",
+            "winners": "Ganadores 2026",
+            "selection": "Selección 2026",
+            "rules": "Bases 2026",
+            "faq": "Preguntas frecuentes 2026",
+            "connect": "Contacto",
+            "organized": "Organiza SOUTS"
+        },
+        "call": {
+            "title": "Convocatoria 2027",
+            "p1": "Recibimos cortos realizados con IA del 15 de enero al 1 de marzo de 2027.",
+            "p2": "¿Qué momento de tu película querés que alguien en Montevideo recuerde camino a casa?",
+            "cta": "Ver en FilmFreeway"
+        },
+        "visit": {
+            "title": "Dos noches en Montevideo",
+            "map": "Ver en el mapa",
+            "note": "El programa y la información sobre entradas se anunciarán más adelante.",
+            "calendar": "Agendar"
+        },
+        "ui": {
+            "close": "Cerrar",
+            "prev": "Anterior",
+            "next": "Siguiente"
+        }
     }
 }

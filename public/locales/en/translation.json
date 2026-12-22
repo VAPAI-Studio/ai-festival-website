@@ -428,5 +428,134 @@
             }
         ],
         "summary": "We received 1,400 shorts from 91 countries. Eighteen made it to the big screen, and 331 people watched them over two nights."
+    },
+    "f27": {
+        "nav": {
+            "films": "Films",
+            "winners": "Winners",
+            "gallery": "Gallery",
+            "speakers": "Speakers",
+            "jury": "Jury",
+            "visit": "Visit",
+            "menu": "Menu",
+            "switchLang": "Switch to Spanish"
+        },
+        "hero": {
+            "together": "together with",
+            "present": "present",
+            "premiseA": "When everything is possible,",
+            "premiseB": "what Sticks?",
+            "intro": "LATAM Creative AI Festival",
+            "dates": "April 1–2, 2027",
+            "openCall": "2027 Open Call",
+            "attend": "Attend",
+            "snap": "Snap!",
+            "print": "Montevideo ’26"
+        },
+        "tape": [
+            "Short Films",
+            "Talks",
+            "Workshops",
+            "Montevideo",
+            "Second Edition"
+        ],
+        "films": {
+            "title": "Selected films",
+            "blurb": "All 18 shorts from the first edition. Choose a poster to make a festival postcard.",
+            "outOfCompetition": "Out of competition"
+        },
+        "postcard": {
+            "kicker": "A Sticks n’ Festival souvenir",
+            "title": "What stayed with you?",
+            "label": "A line for your postcard (optional)",
+            "download": "Download postcard",
+            "clear": "Clear",
+            "private": "Your pick stays in this browser.",
+            "make": "Make my postcard",
+            "alt": "My postcard",
+            "stuck": "WHAT STUCK WITH ME",
+            "selection": "SELECTION"
+        },
+        "awards": {
+            "title": "Award Winners",
+            "blurb": "In 2026, nearly 1,400 entries came in from 91 countries. These two took home the jury prizes.",
+            "bestInternational": "Best International AI Film",
+            "bestUruguayan": "Best Uruguayan AI Film",
+            "mentions": "Mentions"
+        },
+        "gallery": {
+            "title": "Festival Gallery",
+            "blurb": "Two nights at Life Cinemas, Montevideo.",
+            "fallback": "Festival Gallery 2026",
+            "alts": [
+                "Opening night in the theater",
+                "Festival host on stage",
+                "AI, Craft, Scale presentation",
+                "Audience at Life Cinemas",
+                "Popcorn boxes at the venue",
+                "Film posters in the lobby",
+                "Guests at the festival",
+                "A conversation on stage",
+                "Awards presentation"
+            ]
+        },
+        "speakers": {
+            "title": "Speakers",
+            "role": "Head of AI Studio · Silverside AI",
+            "bio": "The Brazilian creative director got his start in motion design at MTV. At Silverside AI, he combines traditional production techniques with AI on projects for brands including Coca-Cola, Google and Amazon."
+        },
+        "jury": {
+            "title": "Jury",
+            "roles": {
+                "pabloCasacuberta": "Writer & Artist",
+                "florenciaFascioli": "Researcher & Lecturer",
+                "fernandoEpstein": "Filmmaker & Editor"
+            }
+        },
+        "sponsors": {
+            "title": "Sponsors",
+            "tiers": {
+                "Gold": "Gold",
+                "Silver": "Silver",
+                "Apoya": "Supporters",
+                "Media Partners": "Media Partners",
+                "Organiza": "Organizers",
+                "Socios": "Partners"
+            },
+            "cta": "Partner with us in 2027"
+        },
+        "return": {
+            "title": "See you at the movies.",
+            "blurb": "April 1–2, 2027 · Life Cinemas Cultural Alfabeta"
+        },
+        "footer": {
+            "place": "Life Cinemas · Cultural Alfabeta",
+            "directions": "Get directions",
+            "festival": "The Festival",
+            "openCall": "2027 Open Call",
+            "winners": "2026 Winners",
+            "selection": "2026 Selection",
+            "rules": "2026 Rules & Terms",
+            "faq": "2026 FAQ",
+            "connect": "Connect",
+            "organized": "Organized by SOUTS"
+        },
+        "call": {
+            "title": "2027 Open Call",
+            "p1": "Submit your AI short film between January 15 and March 1, 2027.",
+            "p2": "What’s the one moment you want a stranger in Montevideo to remember on the way home?",
+            "cta": "View on FilmFreeway"
+        },
+        "visit": {
+            "title": "Two nights in Montevideo",
+            "map": "View map",
+            "note": "The program and ticket details will be announced closer to the festival.",
+            "calendar": "Add to calendar"
+        },
+        "ui": {
+            "close": "Close",
+            "prev": "Previous",
+            "next": "Next"
+        }
     }
 }

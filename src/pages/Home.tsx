@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { siteConfig } from "../config/site";
 import partnersData from "../data/partners.json";
 import juryData from "../data/jury.json";
@@ -6,374 +7,447 @@ import speakersData from "../data/speakers.json";
 import filmsData from "../data/films.json";
 import winnersData from "../data/winners.json";
 import galleryData from "../data/gallery.json";
-import editionData from "../data/edition.json";
-import { Mikado } from "../components/game/Mikado";
-import { useTranslation } from "react-i18next";
+import { Logo } from "../components/f27/Logo";
+import { Mascot } from "../components/f27/Mascot";
+import { closeOnBackdrop, LOGO_PARTS, openDialog } from "../lib/f27";
 
-type Partner = (typeof partnersData)[number] & { keepColor?: boolean; grayscale?: boolean; scale?: number };
+type Film = (typeof filmsData)[number] & { outOfCompetition?: boolean };
+type Group = "f" | "w" | "g";
+type Shown = { src: string; alt: string; caption: string; film: number };
 
-const STICK_COLORS = ["var(--color-tomato)", "var(--color-sky)", "var(--color-sun)", "var(--color-mint)"];
+const TIERS = ["Gold", "Silver", "Apoya", "Media Partners", "Organiza", "Socios"];
+const STORAGE_KEY = "sticks-postcard-2027";
 
-const logoMask = {
-    WebkitMaskImage: "url(/SnFLogo.png)",
-    maskImage: "url(/SnFLogo.png)",
-    WebkitMaskRepeat: "no-repeat",
-    maskRepeat: "no-repeat",
-    WebkitMaskPosition: "center",
-    maskPosition: "center",
-    WebkitMaskSize: "contain",
-    maskSize: "contain",
-} as const;
+function loadImage(src: string) {
+  return new Promise<HTMLImageElement>((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
 
-function PartnerGroup({ tier, label }: { tier: string; label: string }) {
-    const partners = (partnersData as Partner[]).filter((p) => p.tier === tier);
-    if (partners.length === 0) return null;
-    return (
-        <div className="py-8 md:py-10 text-center">
-            <h3 className="heading-sans text-base text-muted-foreground">{label}</h3>
-            <div className="mt-6 flex flex-wrap justify-center gap-x-12 gap-y-8 items-center">
-                {partners.map((partner) => {
-                    const img = (
-                        <img
-                            src={partner.logo}
-                            alt={partner.name}
-                            loading="lazy"
-                            style={partner.scale ? { transform: `scale(${partner.scale})` } : undefined}
-                            className={`h-9 md:h-11 w-auto max-w-[9rem] md:max-w-[11rem] object-contain opacity-90 ${partner.keepColor ? "" : "brightness-0 invert"} ${partner.grayscale ? "grayscale" : ""}`}
-                        />
-                    );
-                    return partner.url && partner.url !== "#" ? (
-                        <a key={partner.id} href={partner.url} target="_blank" rel="noreferrer" className="hover:opacity-70 transition-opacity">
-                            {img}
-                        </a>
-                    ) : (
-                        <span key={partner.id}>{img}</span>
-                    );
-                })}
-            </div>
-        </div>
-    );
+function Headline({ id, title }: { id?: string; title: string }) {
+  return (
+    <div className="headline">
+      <h2 id={id}>{title}</h2>
+      <span className="stamp">2026</span>
+    </div>
+  );
 }
 
 export function Home() {
-    const { t, i18n } = useTranslation();
-    const lang = i18n.language?.startsWith("es") ? "es" : "en";
+  const { t } = useTranslation();
+  const films = filmsData as Film[];
+  const galleryAlts = t("f27.gallery.alts", { returnObjects: true }) as string[];
+  const photos = useMemo(
+    () => galleryData.map((p, i) => ({ src: p.src, alt: Array.isArray(galleryAlts) ? galleryAlts[i] ?? p.alt : p.alt })),
+    [galleryAlts],
+  );
+  const tape = t("f27.tape", { returnObjects: true }) as string[];
+  const tapeLine = Array.isArray(tape) ? [...tape, ...tape] : [];
 
-    const filmsTrackRef = useRef<HTMLDivElement | null>(null);
-    const filmsOffsetRef = useRef(0);
-    const filmsDragRef = useRef({ active: false, startX: 0, baseOffset: 0, pointerId: 0 });
-    const filmsHoverRef = useRef(false);
-    const [isDraggingFilms, setIsDraggingFilms] = useState(false);
+  // ---- Viewer: one lightbox for posters, winners and photos ----
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const [view, setView] = useState<{ group: Group; index: number } | null>(null);
 
-    useEffect(() => {
-        const track = filmsTrackRef.current;
-        if (!track) return;
+  const items = useMemo<Record<Group, Shown[]>>(
+    () => ({
+      f: films.map((f, i) => ({ src: f.poster, alt: f.title, caption: f.title, film: i })),
+      w: winnersData.map((w) => ({ src: w.poster, alt: w.film, caption: w.film, film: films.findIndex((f) => f.poster === w.poster) })),
+      g: photos.map((p) => ({ src: p.src, alt: p.alt, caption: t("f27.gallery.fallback"), film: -1 })),
+    }),
+    [films, photos, t],
+  );
 
-        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const SPEED = 70; // px por segundo
-        let raf = 0;
-        let lastTime = performance.now();
+  const open = (group: Group, index: number) => {
+    setView({ group, index });
+    if (!viewerRef.current?.open) viewerRef.current?.showModal();
+  };
+  const step = useCallback(
+    (delta: number) =>
+      setView((v) => (v ? { ...v, index: (v.index + delta + items[v.group].length) % items[v.group].length } : v)),
+    [items],
+  );
+  const shown = view ? items[view.group][view.index] : null;
 
-        const tick = (now: number) => {
-            const dt = (now - lastTime) / 1000;
-            lastTime = now;
-            const halfWidth = track.scrollWidth / 2;
-            if (!filmsDragRef.current.active && !filmsHoverRef.current && !reduceMotion && halfWidth > 0) {
-                filmsOffsetRef.current -= SPEED * dt;
-                if (filmsOffsetRef.current <= -halfWidth) filmsOffsetRef.current += halfWidth;
-            }
-            track.style.transform = `translateX(${filmsOffsetRef.current}px)`;
-            raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-        return () => cancelAnimationFrame(raf);
-    }, []);
-
-    const onFilmsPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-        filmsDragRef.current = { active: true, startX: e.clientX, baseOffset: filmsOffsetRef.current, pointerId: e.pointerId };
-        setIsDraggingFilms(true);
-        e.currentTarget.setPointerCapture(e.pointerId);
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (!viewerRef.current?.open) return;
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
     };
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [step]);
 
-    const onFilmsPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-        if (!filmsDragRef.current.active) return;
-        const track = filmsTrackRef.current;
-        if (!track) return;
-        const dx = e.clientX - filmsDragRef.current.startX;
-        const halfWidth = track.scrollWidth / 2;
-        let next = filmsDragRef.current.baseOffset + dx;
-        if (halfWidth > 0) next = (((next % halfWidth) + halfWidth) % halfWidth) - halfWidth;
-        filmsOffsetRef.current = next;
-    };
+  const touchStart = useRef(0);
 
-    const endFilmsDrag = (e: React.PointerEvent<HTMLDivElement>) => {
-        if (!filmsDragRef.current.active) return;
-        filmsDragRef.current.active = false;
-        setIsDraggingFilms(false);
-        try {
-            e.currentTarget.releasePointerCapture(filmsDragRef.current.pointerId);
-        } catch {
-            /* el puntero ya se soltó */
+  // ---- Postcard: pick a poster, add a line, download a 1600 × 900 PNG ----
+  const [chosen, setChosen] = useState<number>(() => {
+    try {
+      const last = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+      return Number.isInteger(last?.index) && films[last.index] ? last.index : -1;
+    } catch {
+      return -1;
+    }
+  });
+  const [line, setLine] = useState<string>(() => {
+    try {
+      return String(JSON.parse(localStorage.getItem(STORAGE_KEY) || "null")?.line || "").slice(0, 85);
+    } catch {
+      return "";
+    }
+  });
+  const [card, setCard] = useState("");
+  const keptRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    try {
+      if (chosen < 0) localStorage.removeItem(STORAGE_KEY);
+      else localStorage.setItem(STORAGE_KEY, JSON.stringify({ index: chosen, line }));
+    } catch {
+      /* private mode: the postcard still works, it just isn't remembered */
+    }
+  }, [chosen, line]);
+
+  useEffect(() => {
+    if (chosen < 0) return;
+    let live = true;
+    const film = films[chosen];
+    (async () => {
+      const [cover, mascot, ...logos] = await Promise.all([
+        loadImage(film.poster),
+        loadImage("/brand/mascot.webp"),
+        ...LOGO_PARTS.map(loadImage),
+      ]);
+      await Promise.all([
+        document.fonts.load('700 79px "Space Grotesk"'),
+        document.fonts.load('400 32px "DM Sans"'),
+        document.fonts.load('400 30px "DM Mono"'),
+      ]).catch(() => undefined);
+      if (!live) return;
+      const canvas = document.createElement("canvas");
+      canvas.width = 1600;
+      canvas.height = 900;
+      const c = canvas.getContext("2d");
+      if (!c) return;
+      const write = (text: string, y: number, max: number, size: number, font: string) => {
+        c.font = font.replace("SIZE", String(size));
+        let row = "";
+        for (const part of text.split(/\s+/)) {
+          if (c.measureText((row + " " + part).trim()).width > max && row) {
+            c.fillText(row, 95, y, max);
+            row = "";
+            y += size * 1.1;
+          }
+          row += (row ? " " : "") + part;
         }
+        c.fillText(row, 95, y, max);
+        return y;
+      };
+      c.fillStyle = "#fef7e8";
+      c.fillRect(0, 0, 1600, 900);
+      c.fillStyle = "#ac99ff";
+      c.fillRect(927, 0, 673, 900);
+      c.fillStyle = "#100f0c";
+      c.fillRect(924, 0, 4, 900);
+      c.fillRect(0, 801, 927, 99);
+      c.font = '29px "DM Mono"';
+      c.fillStyle = "#fef7e8";
+      c.fillText(`MONTEVIDEO, UY   ✳   ${t("f27.postcard.selection")} 2026`, 94, 862);
+      c.fillStyle = "#100f0c";
+      c.drawImage(mascot, 380, 501, 528, 297);
+      c.save();
+      c.translate(1262, 450);
+      c.rotate(0.045);
+      const w = Math.min(540, (754 * cover.width) / cover.height);
+      const h = (w * cover.height) / cover.width;
+      c.fillRect(-w / 2 + 8, -h / 2 + 8, w + 6, h + 6);
+      c.fillRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6);
+      c.drawImage(cover, -w / 2, -h / 2, w, h);
+      c.restore();
+      const pieces = [
+        [0, 0, 465, 132],
+        [482, 5, 125, 125],
+        [613, 5, 25, 51],
+        [655, 2, 592, 130],
+      ];
+      logos.forEach((img, i) => {
+        const [x, y, pw, ph] = pieces[i];
+        c.drawImage(img, 95 + x * 0.37, 77 + y * 0.37, pw * 0.37, ph * 0.37);
+      });
+      c.font = '30px "DM Mono"';
+      c.fillText(t("f27.postcard.stuck"), 95, 208);
+      const end = write(film.title, 306, 775, film.title.length > 30 ? 64 : 79, '700 SIZEpx "Space Grotesk"');
+      if (line.trim()) write(line.trim(), end + 67, 720, 32, '400 SIZEpx "DM Sans"');
+      setCard(canvas.toDataURL("image/png"));
+    })().catch(() => undefined);
+    return () => {
+      live = false;
     };
+  }, [chosen, line, films, t]);
 
-    const questions = t("questions.items", { returnObjects: true }) as string[];
-    const mentions = t("awards.mentionsList", { returnObjects: true }) as string[];
+  const keep = () => {
+    if (!shown || shown.film < 0) return;
+    if (chosen !== shown.film) setLine("");
+    setChosen(shown.film);
+    viewerRef.current?.close();
+    window.setTimeout(() => {
+      keptRef.current?.scrollIntoView({ block: "center" });
+      keptRef.current?.focus({ preventScroll: true });
+    }, 60);
+  };
 
-    const [recapPhoto, ...galleryPhotos] = galleryData;
-    const people = (list: typeof juryData | typeof speakersData, roleKey: string) =>
-        list.map((m) => ({ ...m, role: t(`${roleKey}.roles.${m.id}`) }));
-
-    return (
-        <div className="flex flex-col">
-            {/* Hero: el título queda debajo de la pila de palitos */}
-            <section className="relative min-h-[calc(100svh-4rem)] flex flex-col items-center justify-center overflow-hidden border-b border-ink/15">
-                <div className="relative z-10 w-full px-4 md:px-8 text-center pb-28">
-                    <p className="mb-8 md:mb-10 text-base md:text-lg text-muted-foreground">{t("hero.kicker")}</p>
-                    <h1 aria-label={siteConfig.name}>
-                        <span className="block mx-auto bg-ink w-full max-w-[1100px] aspect-[1287/190]" style={logoMask} />
-                    </h1>
-                    <p className="mt-8 md:mt-10 text-xl md:text-3xl font-medium">{t("hero.subtitle")}</p>
-                    <p className="display text-mint text-[4.6rem] sm:text-9xl md:text-[10rem] lg:text-[13rem] leading-[0.85]">what sticks?</p>
-                    <p className="mt-8 text-base md:text-lg font-medium">
-                        {t("hero.dates")}, {siteConfig.city}
-                    </p>
-                </div>
-                <Mikado />
-            </section>
-
-            {/* Edición 2027: título ancho y las fechas como talón de entrada */}
-            <section id="edition" className="on-ink py-20 md:py-32">
-                <div className="container mx-auto px-4 md:px-8">
-                    <h2 className="display text-5xl sm:text-6xl md:text-8xl lg:text-9xl md:max-w-[80%] text-balance">{t("edition.title")}</h2>
-                    <div className="mt-10 md:mt-14 md:ml-auto md:w-1/2 measure space-y-5 text-lg md:text-xl text-muted-foreground">
-                        {(t("edition.paragraphs", { returnObjects: true }) as string[]).map((p, i) => (
-                            <p key={i}>{p}</p>
-                        ))}
-                    </div>
-                    <ol className="mt-16 md:mt-24 grid grid-cols-2 lg:grid-cols-4 rounded-[2rem] border border-bone/25 overflow-hidden">
-                        {editionData.dates.map((d, i) => (
-                            <li
-                                key={d.id}
-                                className={`relative p-5 md:p-8 flex flex-col gap-5 border-bone/25 border-dashed ${i % 2 === 1 ? "border-l" : ""} ${i >= 2 ? "border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
-                            >
-                                <div
-                                    className="stick-rule w-2/3"
-                                    style={{ "--stick": STICK_COLORS[i % STICK_COLORS.length], "--stick-band": "var(--color-ink)" } as React.CSSProperties}
-                                />
-                                <p className="display-wide text-[clamp(1.4rem,5.6vw,2.6rem)] lg:text-[clamp(1.75rem,2.4vw,3rem)] whitespace-nowrap">{d[lang]}</p>
-                                <p className="text-sm md:text-base text-muted-foreground">{t(`edition.dates.${d.id}`)}</p>
-                            </li>
-                        ))}
-                    </ol>
-                    <div className="mt-12 flex flex-wrap items-center gap-4">
-                        <a
-                            href={siteConfig.links.filmfreeway}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="rounded-full bg-bone text-ink px-6 py-3 font-semibold hover:bg-sun transition-colors"
-                        >
-                            {t("edition.cta")}
-                        </a>
-                        <a
-                            href={siteConfig.links.instagram}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="rounded-full border border-bone/40 px-6 py-3 font-semibold hover:border-bone transition-colors"
-                        >
-                            {t("edition.follow")}
-                        </a>
-                        <p className="text-muted-foreground basis-full md:basis-auto md:ml-4">{t("edition.note")}</p>
-                    </div>
-                </div>
-            </section>
-
-            {/* Las preguntas: escalonadas, cada una con su palito */}
-            <section id="questions" className="py-20 md:py-32 border-b border-ink/15 overflow-hidden">
-                <div className="container mx-auto px-4 md:px-8">
-                    <h2 className="heading-sans text-2xl md:text-3xl md:max-w-[50%] text-balance">
-                        {t("questions.title")}
-                    </h2>
-                    <ul className="mt-14 md:mt-20 space-y-14 md:space-y-20">
-                        {questions.map((q, i) => (
-                            <li key={i} className={`relative md:max-w-[62%] ${i % 2 === 1 ? "ml-auto text-right" : ""}`}>
-                                <div
-                                    aria-hidden
-                                    className="stick-rule w-24 md:w-40 mb-5 md:mb-6 inline-block"
-                                    style={{
-                                        "--stick": STICK_COLORS[i % STICK_COLORS.length],
-                                        "--stick-band": "var(--color-bone)",
-                                        transform: `rotate(${i % 2 === 1 ? 8 : -8}deg)`,
-                                    } as React.CSSProperties}
-                                />
-                                <p className="display text-4xl sm:text-5xl md:text-7xl lg:text-8xl text-balance">{q}</p>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
-
-            {/* Recap 2026: texto y una foto grande, asimétrico */}
-            <section id="recap" className="py-20 md:py-32 bg-paper">
-                <div className="container mx-auto px-4 md:px-8 grid gap-10 md:gap-14 md:grid-cols-12 items-center">
-                    <div className="md:col-span-5">
-                        <h2 className="display text-6xl md:text-8xl">{t("recap.title")}</h2>
-                        <p className="mt-8 measure text-lg md:text-xl text-muted-foreground">{t("recap.body")}</p>
-                        <p className="mt-6 measure text-xl md:text-2xl font-semibold leading-snug">{t("recap.summary")}</p>
-                    </div>
-                    {recapPhoto && (
-                        <figure className="md:col-span-7">
-                            <img src={recapPhoto.src} alt={recapPhoto.alt} loading="lazy" className="w-full aspect-[4/3] object-cover rounded-[2rem]" />
-                        </figure>
-                    )}
-                </div>
-            </section>
-
-            {/* Ganadores: el premio mayor grande, el otro al costado */}
-            <section id="awards" className="py-20 md:py-32">
-                <div className="container mx-auto px-4 md:px-8">
-                    <h2 className="display text-6xl md:text-8xl">{t("awards.title")}</h2>
-                    <div className="mt-12 md:mt-16 grid gap-12 md:grid-cols-12 items-end">
-                        {winnersData.map((winner, i) => (
-                            <article key={winner.award} className={i === 0 ? "md:col-span-6" : "md:col-span-4 md:col-start-9 md:mb-16"}>
-                                <div className="aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-ink/10">
-                                    <img src={winner.poster} alt={winner.film} loading="lazy" className="w-full h-full object-cover" />
-                                </div>
-                                <div className="mt-5 space-y-2">
-                                    <p className="font-semibold" style={{ color: i === 0 ? "var(--color-tomato)" : "#1a8f6d" }}>
-                                        {t(`awards.${winner.award}`)}
-                                    </p>
-                                    <h3 className={`display ${i === 0 ? "text-6xl md:text-8xl" : "text-5xl md:text-6xl"}`}>{winner.film}</h3>
-                                    <p className="text-muted-foreground">
-                                        {t("awards.director")} {winner.director}, {winner.country}
-                                        {t(`awards.prizes.${winner.award}`) && <>. {t(`awards.prizes.${winner.award}`)}</>}
-                                    </p>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                    <div className="mt-16 border-t border-ink/15 pt-8 grid gap-3 md:grid-cols-12">
-                        <h3 className="heading-sans md:col-span-3 text-lg">
-                            {t("awards.mentions")}
-                        </h3>
-                        <ul className="md:col-span-9 space-y-1 text-lg text-muted-foreground">
-                            {mentions.map((m) => (
-                                <li key={m}>{m}</li>
-                            ))}
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            {/* Selección oficial */}
-            <section id="films" className="on-ink py-20 md:py-28 overflow-hidden">
-                <div className="container mx-auto px-4 md:px-8 mb-10 md:mb-14 flex flex-wrap items-end justify-between gap-4">
-                    <h2 className="display text-6xl md:text-8xl">{t("films.title")}</h2>
-                    <p className="text-muted-foreground">{t("films.subtitle")}</p>
-                </div>
-                <div
-                    className={`relative marquee-viewport ${isDraggingFilms ? "is-dragging" : ""}`}
-                    onPointerDown={onFilmsPointerDown}
-                    onPointerMove={onFilmsPointerMove}
-                    onPointerUp={endFilmsDrag}
-                    onPointerCancel={endFilmsDrag}
-                    onPointerEnter={() => (filmsHoverRef.current = true)}
-                    onPointerLeave={() => (filmsHoverRef.current = false)}
-                >
-                    <div ref={filmsTrackRef} className="flex gap-5 marquee-track">
-                        {[...filmsData, ...filmsData].map((film, i) => (
-                            <figure key={`${film.id}-${i}`} className="flex-shrink-0 w-52 md:w-64 group">
-                                <div className="aspect-[3/4] overflow-hidden rounded-[1.25rem] bg-bone/10">
-                                    <img
-                                        src={film.poster}
-                                        alt={film.title}
-                                        draggable={false}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-500 select-none pointer-events-none"
-                                    />
-                                </div>
-                                <figcaption className="mt-3 leading-tight">
-                                    <span className="font-semibold">{film.title}</span>
-                                    {"outOfCompetition" in film && film.outOfCompetition && (
-                                        <span className="block mt-1 text-sm text-muted-foreground">{t("films.outOfCompetition")}</span>
-                                    )}
-                                </figcaption>
-                            </figure>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Galería: mosaico a sangre, el título ocupa un lugar del mosaico */}
-            {galleryPhotos.length > 0 && (
-                <section id="gallery" className="py-3 md:py-4 px-3 md:px-4">
-                    <div className="columns-2 md:columns-3 gap-3 md:gap-4 [&>*]:mb-3 md:[&>*]:mb-4">
-                        <div className="break-inside-avoid rounded-[1.5rem] bg-tomato text-bone p-6 md:p-10 aspect-[4/5] flex items-end">
-                            <h2 className="display text-5xl md:text-7xl">{t("gallery.title")}</h2>
-                        </div>
-                        {galleryPhotos.map((photo) => (
-                            <img key={photo.id} src={photo.src} alt={photo.alt} loading="lazy" className="w-full h-auto break-inside-avoid rounded-[1.5rem]" />
-                        ))}
-                    </div>
-                </section>
-            )}
-
-            {/* Jurado y speakers: dos grupos, óvalos desfasados */}
-            <section id="jury" className="py-20 md:py-32 bg-paper">
-                <div className="container mx-auto px-4 md:px-8 grid gap-16 lg:gap-12 lg:grid-cols-12">
-                    {[
-                        { title: t("jury.title"), list: people(juryData, "jury"), span: "lg:col-span-8", cols: "grid-cols-2 sm:grid-cols-3" },
-                        { title: t("speakers.title"), list: people(speakersData, "speakers"), span: "lg:col-span-4", cols: "grid-cols-2 lg:grid-cols-1 lg:max-w-[17rem]" },
-                    ].map((group) => (
-                        <div key={group.title} className={group.span}>
-                            <h2 className="display text-6xl md:text-7xl">{group.title}</h2>
-                            <div className={`mt-10 grid gap-x-5 gap-y-10 ${group.cols}`}>
-                                {group.list.map((person, i) => (
-                                    <figure key={person.id} className={`group ${i % 2 === 1 ? "sm:mt-16" : ""}`}>
-                                        <div className="egg aspect-[4/5] overflow-hidden bg-ink/10">
-                                            <img
-                                                src={person.image}
-                                                alt={person.name}
-                                                loading="lazy"
-                                                className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-[filter] duration-500"
-                                                style={{ objectPosition: person.imagePosition ?? "center" }}
-                                            />
-                                        </div>
-                                        <figcaption className="mt-4">
-                                            <p className="text-lg md:text-xl font-semibold leading-tight">{person.name}</p>
-                                            <p className="mt-1 text-sm text-muted-foreground">{person.role}</p>
-                                        </figcaption>
-                                    </figure>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </section>
-
-            {/* Quiénes lo hicieron posible: muro de logos centrado */}
-            <section id="sponsors" className="on-ink py-20 md:py-32">
-                <div className="container mx-auto px-4 md:px-8">
-                    <h2 className="display text-5xl md:text-7xl text-center md:max-w-[70%] mx-auto text-balance">{t("sponsors.heading")}</h2>
-                    <div className="mt-10 divide-y divide-bone/15">
-                        <PartnerGroup tier="Gold" label={t("sponsors.gold")} />
-                        <PartnerGroup tier="Silver" label={t("sponsors.silver")} />
-                        <PartnerGroup tier="Apoya" label={t("sponsors.supports")} />
-                        <PartnerGroup tier="Media Partners" label={t("sponsors.mediaPartners")} />
-                        <PartnerGroup tier="Organiza" label={t("sponsors.organizes")} />
-                        <PartnerGroup tier="Socios" label={t("sponsors.partners")} />
-                    </div>
-                    <div className="mt-16 md:mt-24 text-center">
-                        <p className="display text-4xl md:text-6xl md:max-w-[70%] mx-auto text-balance">{t("sponsors.pitch")}</p>
-                        <a
-                            href={`mailto:${siteConfig.contact.email}?subject=Sticks%20n'%20Festival%202027`}
-                            className="mt-10 inline-block rounded-full bg-bone text-ink px-7 py-3.5 font-semibold hover:bg-sun transition-colors"
-                        >
-                            {t("sponsors.cta")}
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </div>
+  // ---- Entrances once on scroll; the hero rests when it's off screen ----
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const hero = root.querySelector("#hero");
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.target === hero) {
+            hero.classList.toggle("quiet", !e.isIntersecting);
+            return;
+          }
+          if (e.isIntersecting) {
+            e.target.classList.add("arrive");
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0.08 },
     );
+    root.querySelectorAll<HTMLElement>("#hero, .headline, .pose, .photos button, .posters button").forEach((el, i) => {
+      if (el.matches(".zoom")) el.style.animationDelay = `${(i % 3) * 55}ms`;
+      io.observe(el);
+    });
+    return () => io.disconnect();
+  }, []);
+
+  const jury = juryData as { id: string; name: string; image: string; imagePosition: string }[];
+  const speaker = speakersData[0];
+
+  return (
+    <div className="home" ref={rootRef}>
+      <section id="hero" className="f27-hero">
+        <div className="stage">
+          <Mascot photos={photos} onOpenPhoto={(i) => open("g", i)} />
+          <div className="copy">
+            <div className="credits">
+              <a href={siteConfig.links.souts} target="_blank" rel="noopener">
+                <img src="/images/sponsors/sideoutsticks.png" alt="SOUTS" />
+              </a>
+              <span>{t("f27.hero.together")}</span>
+              <img src="/images/sponsors/life.png" alt="Life Cinemas Cultural Alfabeta" />
+              <span>{t("f27.hero.present")}</span>
+            </div>
+            <h1 aria-label="Sticks n’ Festival 2027">
+              <Logo stacked />
+              <em className="year">2027</em>
+            </h1>
+            <p className="premise">
+              <span>{t("f27.hero.premiseA")}</span> <b>{t("f27.hero.premiseB")}</b>
+            </p>
+            <p className="intro">{t("f27.hero.intro")}</p>
+            <div className="details">
+              <div>
+                <i className="cal" />
+                <span>{t("f27.hero.dates")}</span>
+              </div>
+              <div>
+                <i className="pin" />
+                Montevideo, Uruguay
+              </div>
+            </div>
+            <div className="choices">
+              <button className="cta" onClick={() => openDialog("openCall")}>{t("f27.hero.openCall")}</button>
+              <button className="cta light" onClick={() => openDialog("visit")}>
+                <i className="ticket" />
+                <span>{t("f27.hero.attend")}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div className="tape" aria-hidden="true">
+          <div>
+            {[0, 1].map((n) => (
+              <span key={n}>
+                {tapeLine.map((w, i) => (
+                  <span key={i}>
+                    {w}
+                    <i>✳</i>
+                  </span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="films">
+        <div className="filmtop">
+          <div>
+            <Headline title={t("f27.films.title")} />
+            <p className="blurb">{t("f27.films.blurb")}</p>
+          </div>
+          <div className="pose seated" />
+        </div>
+        {chosen >= 0 && (
+          <div className="souvenir" id="kept" tabIndex={-1} ref={keptRef}>
+            <img id="postcard" src={card || undefined} alt={`${t("f27.postcard.alt")} · ${films[chosen].title}`} />
+            <div>
+              <span className="lbl">{t("f27.postcard.kicker")}</span>
+              <h3>{t("f27.postcard.title")}</h3>
+              <label htmlFor="memory">{t("f27.postcard.label")}</label>
+              <input id="memory" maxLength={85} autoComplete="off" value={line} onChange={(e) => setLine(e.target.value)} />
+              <div className="saveactions">
+                <a download="What-Sticks.png" href={card || undefined} className="cta">{t("f27.postcard.download")}</a>
+                <button className="textlink" onClick={() => { setChosen(-1); setLine(""); }}>{t("f27.postcard.clear")}</button>
+              </div>
+              <p className="private">{t("f27.postcard.private")}</p>
+            </div>
+          </div>
+        )}
+        <div className="posters">
+          {films.map((film, i) => (
+            <button key={film.id} className={i === chosen ? "zoom selected" : "zoom"} onClick={() => open("f", i)}>
+              <img loading="lazy" src={film.poster} alt="" />
+              <strong>{film.title}</strong>
+              {film.outOfCompetition && <span className="lbl">{t("f27.films.outOfCompetition")}</span>}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="sec" id="awards">
+        <Headline title={t("f27.awards.title")} />
+        <p className="blurb">{t("f27.awards.blurb")}</p>
+        <div className="awards">
+          {winnersData.map((w, i) => (
+            <article key={w.film}>
+              <button className="zoom" aria-label={w.film} onClick={() => open("w", i)}>
+                <img loading="lazy" src={w.poster} alt={w.film} />
+              </button>
+              <div>
+                <span className="lbl">{t(`f27.awards.${w.award}`)}</span>
+                <h3>{w.film}</h3>
+                <p>Dir. {w.director} · {w.country}</p>
+              </div>
+            </article>
+          ))}
+          <div className="pose win" />
+        </div>
+        <div className="mentions">
+          <span className="lbl">{t("f27.awards.mentions")}</span>
+          <ul>
+            {(t("awards.mentionsList", { returnObjects: true }) as string[]).map((m) => (
+              <li key={m}>{m}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec" id="gallery">
+        <Headline title={t("f27.gallery.title")} />
+        <p className="blurb">{t("f27.gallery.blurb")}</p>
+        <div className="photos">
+          {photos.map((p, i) => (
+            <button key={p.src} className="zoom" onClick={() => open("g", i)}>
+              <img loading="lazy" alt={p.alt} src={p.src} />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="sec" id="speakers">
+        <Headline title={t("f27.speakers.title")} />
+        <article className="featured">
+          <img loading="lazy" src={speaker.image} alt={speaker.name} />
+          <div>
+            <span className="lbl">{t("f27.speakers.role")}</span>
+            <h3>{speaker.name}</h3>
+            <p>{t("f27.speakers.bio")}</p>
+          </div>
+        </article>
+      </section>
+
+      <section className="sec" id="jury">
+        <Headline title={t("f27.jury.title")} />
+        <div className="jurors">
+          {jury.map((j) => (
+            <article key={j.id}>
+              <img loading="lazy" src={j.image} style={{ objectPosition: j.imagePosition }} alt={j.name} />
+              <h3>{j.name}</h3>
+              <p>{t(`f27.jury.roles.${j.id}`)}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="sec" id="sponsors">
+        <Headline title={t("f27.sponsors.title")} />
+        <div className="tiers">
+          {TIERS.map((tier) => (
+            <div className="tier" key={tier}>
+              <h3>{t(`f27.sponsors.tiers.${tier}`)}</h3>
+              <div>
+                {partnersData
+                  .filter((p) => p.tier === tier)
+                  .map((p) => (
+                    <img key={p.id} loading="lazy" src={p.logo} alt={p.name} className={p.id === "capicua" ? "color" : undefined} />
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <a href={`${siteConfig.links.souts}/contact`} className="partner" target="_blank" rel="noopener">{t("f27.sponsors.cta")}</a>
+      </section>
+
+      <section className="f27-return">
+        <div>
+          <span className="lbl">Sticks n’ Festival · 2027</span>
+          <h2>{t("f27.return.title")}</h2>
+          <p className="blurb">{t("f27.return.blurb")}</p>
+          <div className="choices">
+            <button className="cta" onClick={() => openDialog("openCall")}>{t("f27.hero.openCall")}</button>
+            <button className="cta light" onClick={() => openDialog("visit")}>{t("f27.hero.attend")}</button>
+          </div>
+        </div>
+        <div className="pose seated" />
+      </section>
+
+      <dialog
+        ref={viewerRef}
+        className={view?.group === "g" ? "viewer photo" : "viewer"}
+        aria-label={t("f27.gallery.title")}
+        onClick={closeOnBackdrop}
+        onClose={() => setView(null)}
+        onTouchStart={(e) => (touchStart.current = e.changedTouches[0].clientX)}
+        onTouchEnd={(e) => {
+          const delta = touchStart.current - e.changedTouches[0].clientX;
+          if (Math.abs(delta) > 55) step(Math.sign(delta));
+        }}
+      >
+        <button className="close" aria-label={t("f27.ui.close")} onClick={() => viewerRef.current?.close()}>×</button>
+        {shown && view && (
+          <>
+            <img className="full" src={shown.src} alt={shown.alt} />
+            <div className="controls">
+              <button aria-label={t("f27.ui.prev")} onClick={() => step(-1)}>‹</button>
+              <div>
+                <strong>{shown.caption}</strong>
+                <span>{view.index + 1} / {items[view.group].length}</span>
+              </div>
+              <button aria-label={t("f27.ui.next")} onClick={() => step(1)}>›</button>
+            </div>
+            {view.group !== "g" && shown.film >= 0 && (
+              <button className="cta" onClick={keep}>{t("f27.postcard.make")}</button>
+            )}
+          </>
+        )}
+      </dialog>
+    </div>
+  );
 }

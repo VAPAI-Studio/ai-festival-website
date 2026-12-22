@@ -1,48 +1,44 @@
-import { siteConfig } from "../config/site";
-import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { Logo } from "./f27/Logo";
+import { siteConfig } from "../config/site";
+import { openDialog, useGoTo, VENUE_MAP } from "../lib/f27";
 
 export function Footer() {
-    const { t } = useTranslation();
+  const { t } = useTranslation();
+  const goTo = useGoTo();
 
-    return (
-        <footer className="bg-bone border-t border-ink/15">
-            <div className="container mx-auto px-4 md:px-8 py-16 md:py-20">
-                <div
-                    className="w-full bg-ink aspect-[1287/172]"
-                    role="img"
-                    aria-label={siteConfig.name}
-                    style={{
-                        WebkitMaskImage: "url(/SnFLogo.png)",
-                        maskImage: "url(/SnFLogo.png)",
-                        WebkitMaskRepeat: "no-repeat",
-                        maskRepeat: "no-repeat",
-                        WebkitMaskSize: "contain",
-                        maskSize: "contain",
-                    }}
-                />
-                <div className="mt-12 grid gap-10 md:grid-cols-12">
-                    <p className="md:col-span-5 text-lg text-muted-foreground max-w-sm">{t("footer.tagline")}</p>
-                    <nav className="md:col-span-3 flex flex-col gap-2">
-                        <Link to="/rules" className="hover:text-tomato transition-colors">{t("footer.rules")}</Link>
-                        <Link to="/faq" className="hover:text-tomato transition-colors">{t("footer.faq")}</Link>
-                    </nav>
-                    <nav className="md:col-span-4 flex flex-col gap-2">
-                        <a href={siteConfig.links.instagram} target="_blank" rel="noreferrer" className="hover:text-tomato transition-colors">Instagram</a>
-                        <a href={siteConfig.links.filmfreeway} target="_blank" rel="noreferrer" className="hover:text-tomato transition-colors">FilmFreeway</a>
-                        <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-tomato transition-colors">{siteConfig.contact.email}</a>
-                    </nav>
-                </div>
-                <div className="mt-14 pt-6 border-t border-ink/15 flex flex-col md:flex-row justify-between gap-3 text-sm text-muted-foreground">
-                    <p>&copy; {new Date().getFullYear()} {siteConfig.name}</p>
-                    <p>
-                        {t("footer.organizedBy")}{" "}
-                        <a href={siteConfig.links.souts} target="_blank" rel="noreferrer" className="text-ink underline underline-offset-4 hover:text-tomato transition-colors">
-                            SOUTS
-                        </a>
-                    </p>
-                </div>
-            </div>
-        </footer>
-    );
+  return (
+    <footer className="f27-footer">
+      <div className="footbrand">
+        <button className="brand" aria-label="Sticks n’ Festival" onClick={() => goTo("hero")}>
+          <Logo />
+        </button>
+        <p>
+          {t("f27.footer.place")}
+          <br />
+          Montevideo, Uruguay
+        </p>
+        <a target="_blank" rel="noopener" href={VENUE_MAP}>{t("f27.footer.directions")}</a>
+      </div>
+      <div>
+        <h3>{t("f27.footer.festival")}</h3>
+        <button onClick={() => openDialog("openCall")}>{t("f27.footer.openCall")}</button>
+        <button onClick={() => goTo("awards")}>{t("f27.footer.winners")}</button>
+        <button onClick={() => goTo("films")}>{t("f27.footer.selection")}</button>
+        <Link to="/rules">{t("f27.footer.rules")}</Link>
+        <Link to="/faq">{t("f27.footer.faq")}</Link>
+      </div>
+      <div>
+        <h3>{t("f27.footer.connect")}</h3>
+        <a href={siteConfig.links.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={siteConfig.links.filmfreeway} target="_blank" rel="noopener">FilmFreeway</a>
+        <a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a>
+      </div>
+      <div className="legal">
+        <span>© 2027 Sticks n’ Festival</span>
+        <a href={siteConfig.links.souts} target="_blank" rel="noopener">{t("f27.footer.organized")}</a>
+      </div>
+    </footer>
+  );
 }

@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sticks n Festival//2027//EN
+BEGIN:VEVENT
+UID:2027@sticksnfestival.com
+DTSTAMP:20261222T130000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270403
+SUMMARY:Sticks n’ Festival 2027
+LOCATION:Life Cinemas Cultural Alfabeta\, Miguel Barreiro 3231\, Montevideo
+URL:https://www.sticksnfestival.com/
+END:VEVENT
+END:VCALENDAR

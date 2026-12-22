@@ -1,29 +1,29 @@
 @import "tailwindcss";
+@import "./styles/festival27.css";
 
 @theme {
-  --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Anybody", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
 
-  /* Papel y tinta: salen del logo (tinta azul noche sobre óvalo hueso) */
-  --color-bone: #faf2e9;
-  --color-paper: #f1e6d8;
-  --color-ink: #0f151c;
+  /* Website visual bible 2027: paper, ink and two accents */
+  --color-bone: #fef7e8;
+  --color-paper: #fef7e8;
+  --color-ink: #100f0c;
+  --color-tomato: #ff5526;
+  --color-sky: #ac99ff;
+  --color-sun: #ac99ff;
+  --color-mint: #ff5526;
 
-  /* Colores de los palitos */
-  --color-tomato: #ff3836;
-  --color-sky: #7f9bc8;
-  --color-sun: #f5b942;
-  --color-mint: #23be91;
-
-  --color-primary: #ff3836;
-  --color-primary-foreground: #faf2e9;
-  --color-accent: #7f9bc8;
-  --color-accent-foreground: #faf2e9;
-  --color-background: #faf2e9;
-  --color-foreground: #0f151c;
-  --color-muted-foreground: rgb(15 21 28 / 0.66);
-  --color-input: rgb(15 21 28 / 0.3);
-  --color-ring: #7f9bc8;
+  --color-primary: #ff5526;
+  --color-primary-foreground: #100f0c;
+  --color-accent: #ac99ff;
+  --color-accent-foreground: #100f0c;
+  --color-background: #fef7e8;
+  --color-foreground: #100f0c;
+  --color-muted-foreground: rgb(16 15 12 / 0.68);
+  --color-input: rgb(16 15 12 / 0.3);
+  --color-ring: #ac99ff;
 }
 
 :root {
@@ -40,16 +40,15 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
-    font-stretch: 62%;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 0.92;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
   }
 }
 
@@ -71,24 +70,23 @@ body {
   /* Display: Anybody condensada, letras altas como palitos */
   .display {
     font-family: var(--font-heading);
-    font-stretch: 62%;
-    font-weight: 800;
-    line-height: 0.92;
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 1;
   }
 
   /* Anybody ancha: solo para las cuatro fechas */
   .display-wide {
     font-family: var(--font-heading);
-    font-stretch: 125%;
-    font-weight: 900;
-    line-height: 0.9;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
 
   /* Títulos chicos en la sans del texto */
   .heading-sans {
     font-family: var(--font-sans);
-    font-stretch: 100%;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.01em;
     line-height: 1.25;
   }

@@ -1,100 +1,74 @@
-import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Menu, X } from "lucide-react";
-import { siteConfig } from "../config/site";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Logo } from "./f27/Logo";
+import { openDialog, useGoTo } from "../lib/f27";
 
-const logoMask = {
-    WebkitMaskImage: "url(/SnFLogo.png)",
-    maskImage: "url(/SnFLogo.png)",
-    WebkitMaskRepeat: "no-repeat",
-    maskRepeat: "no-repeat",
-    WebkitMaskPosition: "left center",
-    maskPosition: "left center",
-    WebkitMaskSize: "contain",
-    maskSize: "contain",
-} as const;
+const SECTIONS = [
+  ["films", "f27.nav.films"],
+  ["awards", "f27.nav.winners"],
+  ["gallery", "f27.nav.gallery"],
+  ["speakers", "f27.nav.speakers"],
+  ["jury", "f27.nav.jury"],
+] as const;
 
 export function Header() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const location = useLocation();
-    const navigate = useNavigate();
-    const { t, i18n } = useTranslation();
-    const isEs = i18n.language?.startsWith("es");
+  const { t, i18n } = useTranslation();
+  const goTo = useGoTo();
+  const [open, setOpen] = useState(false);
+  const spanish = (i18n.resolvedLanguage || i18n.language || "en").startsWith("es");
 
-    const goTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-        e.preventDefault();
-        setIsMenuOpen(false);
-        const scroll = () => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-        if (location.pathname !== "/") {
-            navigate("/");
-            setTimeout(scroll, 120);
-        } else {
-            scroll();
-        }
+  useEffect(() => {
+    document.documentElement.lang = spanish ? "es" : "en";
+  }, [spanish]);
+
+  // The open menu closes on any click outside the burger, or on Escape.
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (!(e.target as Element).closest(".burger")) setOpen(false);
     };
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
 
-    const navigation = [
-        { name: t("nav.edition"), id: "edition" },
-        { name: t("nav.awards"), id: "awards" },
-        { name: t("nav.films"), id: "films" },
-        { name: t("nav.gallery"), id: "gallery" },
-        { name: t("nav.jury"), id: "jury" },
-    ];
-
-    const langButton = (
+  return (
+    <header className={open ? "f27-header open" : "f27-header"}>
+      <button className="brand" aria-label="Sticks n’ Festival" onClick={() => goTo("hero")}>
+        <Logo />
+      </button>
+      <nav id="menu" className="f27-nav">
+        {SECTIONS.map(([id, key]) => (
+          <button key={id} onClick={() => goTo(id)}>{t(key)}</button>
+        ))}
+        <button onClick={() => openDialog("visit")}>{t("f27.nav.visit")}</button>
+      </nav>
+      <div className="f27-right">
         <button
-            onClick={() => i18n.changeLanguage(isEs ? "en" : "es")}
-            className="text-sm font-semibold px-2 py-1 hover:text-tomato transition-colors"
-            aria-label={isEs ? "Switch to English" : "Cambiar a español"}
+          className="language"
+          aria-label={t("f27.nav.switchLang")}
+          onClick={() => i18n.changeLanguage(spanish ? "en" : "es")}
         >
-            {isEs ? "EN" : "ES"}
+          <span className="globe" />
+          <b>{spanish ? "ES" : "EN"}</b>
         </button>
-    );
-
-    return (
-        <header className="sticky top-0 z-50 w-full border-b border-ink/15 bg-bone/90 backdrop-blur-md">
-            <div className="container mx-auto flex h-16 items-center justify-between gap-6 px-4 md:px-8">
-                <Link to="/" aria-label={siteConfig.name} className="shrink-0">
-                    <span className="block h-6 w-44 bg-ink" style={logoMask} />
-                </Link>
-
-                <nav className="hidden lg:flex gap-7 items-center">
-                    {navigation.map((item) => (
-                        <a key={item.id} href={`/#${item.id}`} onClick={(e) => goTo(e, item.id)} className="text-sm font-medium hover:text-tomato transition-colors">
-                            {item.name}
-                        </a>
-                    ))}
-                </nav>
-
-                <div className="flex items-center gap-2 md:gap-4">
-                    {langButton}
-                    <a
-                        href={siteConfig.links.filmfreeway}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="hidden sm:inline-block rounded-full bg-ink text-bone px-4 py-2 text-sm font-medium hover:bg-tomato transition-colors"
-                    >
-                        {t("nav.cta")}
-                    </a>
-                    <button className="p-2 lg:hidden" onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label="Menu" aria-expanded={isMenuOpen}>
-                        {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                    </button>
-                </div>
-            </div>
-
-            {isMenuOpen && (
-                <nav className="absolute top-16 left-0 w-full bg-bone border-b border-ink/15 px-4 py-6 lg:hidden flex flex-col gap-4">
-                    {navigation.map((item) => (
-                        <a key={item.id} href={`/#${item.id}`} onClick={(e) => goTo(e, item.id)} className="display text-5xl">
-                            {item.name}
-                        </a>
-                    ))}
-                    <a href={siteConfig.links.filmfreeway} target="_blank" rel="noreferrer" className="mt-2 self-start rounded-full bg-ink text-bone px-5 py-2.5 font-medium">
-                        {t("nav.cta")}
-                    </a>
-                </nav>
-            )}
-        </header>
-    );
+        <button
+          className="burger"
+          aria-label={t("f27.nav.menu")}
+          aria-controls="menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <i />
+          <i />
+        </button>
+      </div>
+    </header>
+  );
 }
