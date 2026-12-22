@@ -1,10 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "DM Mono", ui-monospace, Menlo, monospace;
+  --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Anybody", "Arial Narrow", sans-serif;
 
   /* Papel y tinta: salen del logo (tinta azul noche sobre óvalo hueso) */
   --color-bone: #faf2e9;
@@ -42,16 +40,17 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  line-height: 1.55;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  letter-spacing: -0.035em;
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-stretch: 62%;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 0.92;
+  }
 }
 
 ::selection {
@@ -69,12 +68,33 @@ h6 {
     text-wrap: balance;
   }
 
-  /* Etiqueta chica en mono: fechas, numeración, rótulos */
-  .label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  /* Display: Anybody condensada, letras altas como palitos */
+  .display {
+    font-family: var(--font-heading);
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 0.92;
+  }
+
+  /* Anybody ancha: solo para las cuatro fechas */
+  .display-wide {
+    font-family: var(--font-heading);
+    font-stretch: 125%;
+    font-weight: 900;
+    line-height: 0.9;
+  }
+
+  /* Títulos chicos en la sans del texto */
+  .heading-sans {
+    font-family: var(--font-sans);
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .measure {
+    max-width: 62ch;
   }
 
   /* El óvalo del logo, reutilizado para retratos y sellos */

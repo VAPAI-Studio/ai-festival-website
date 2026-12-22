@@ -47,7 +47,7 @@
         "badge": "Official Selection",
         "title": "2026 official selection",
         "subtitle": "18 shorts, 17 in competition. Drag to browse.",
-        "outOfCompetition": "Out of Competition",
+        "outOfCompetition": "Out of competition",
         "outOfCompetitionShort": "O/C"
     },
     "hero": {
@@ -57,7 +57,7 @@
         "dates": "April 1-2, 2027",
         "togetherWith": "together with",
         "present": "present",
-        "kicker": "2nd edition · AI film festival"
+        "kicker": "Second edition of the AI film festival"
     },
     "festival": {
         "title": "The Festival",
@@ -426,6 +426,7 @@
                 "value": "331",
                 "label": "Attendees over two nights"
             }
-        ]
+        ],
+        "summary": "We received 1,400 shorts from 91 countries. Eighteen made it to the big screen, and 331 people watched them over two nights."
     }
 }

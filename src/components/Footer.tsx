@@ -33,7 +33,7 @@ export function Footer() {
                         <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-tomato transition-colors">{siteConfig.contact.email}</a>
                     </nav>
                 </div>
-                <div className="mt-14 pt-6 border-t border-ink/15 flex flex-col md:flex-row justify-between gap-3 label text-muted-foreground">
+                <div className="mt-14 pt-6 border-t border-ink/15 flex flex-col md:flex-row justify-between gap-3 text-sm text-muted-foreground">
                     <p>&copy; {new Date().getFullYear()} {siteConfig.name}</p>
                     <p>
                         {t("footer.organizedBy")}{" "}

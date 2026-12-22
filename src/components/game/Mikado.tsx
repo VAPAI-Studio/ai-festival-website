@@ -300,10 +300,10 @@ export function Mikado() {
             )}
 
             {/* Marcador */}
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 pb-4 md:px-8 md:pb-6 font-mono text-[11px] md:text-xs uppercase tracking-[0.14em] text-ink">
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 px-4 pb-4 md:px-8 md:pb-6 text-xs md:text-sm text-ink">
                 <div className="max-w-[60%] space-y-1" aria-live="polite">
                     <p className="font-semibold">{t("game.title")}</p>
-                    <p className="text-ink/60 normal-case tracking-normal">
+                    <p className="text-ink/60">
                         {collapsed
                             ? t("game.collapsed")
                             : won
@@ -322,8 +322,8 @@ export function Mikado() {
                             />
                         ))}
                     </span>
-                    <span className="tabular-nums">{formatTime(shownTime)}</span>
-                    <span className="tabular-nums">{String(score).padStart(3, "0")} pts</span>
+                    <span className="tabular-nums whitespace-nowrap">{formatTime(shownTime)}</span>
+                    <span className="tabular-nums whitespace-nowrap">{String(score).padStart(3, "0")} pts</span>
                     {best !== null && <span className="hidden md:inline text-ink/60 tabular-nums">{t("game.best")} {formatTime(best)}</span>}
                     <button
                         type="button"

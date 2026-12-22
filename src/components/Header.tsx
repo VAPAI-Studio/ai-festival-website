@@ -45,7 +45,7 @@ export function Header() {
     const langButton = (
         <button
             onClick={() => i18n.changeLanguage(isEs ? "en" : "es")}
-            className="label px-2 py-1 hover:text-tomato transition-colors"
+            className="text-sm font-semibold px-2 py-1 hover:text-tomato transition-colors"
             aria-label={isEs ? "Switch to English" : "Cambiar a español"}
         >
             {isEs ? "EN" : "ES"}
@@ -86,7 +86,7 @@ export function Header() {
             {isMenuOpen && (
                 <nav className="absolute top-16 left-0 w-full bg-bone border-b border-ink/15 px-4 py-6 lg:hidden flex flex-col gap-4">
                     {navigation.map((item) => (
-                        <a key={item.id} href={`/#${item.id}`} onClick={(e) => goTo(e, item.id)} className="text-2xl font-semibold tracking-tight">
+                        <a key={item.id} href={`/#${item.id}`} onClick={(e) => goTo(e, item.id)} className="display text-5xl">
                             {item.name}
                         </a>
                     ))}

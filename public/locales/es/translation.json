@@ -47,7 +47,7 @@
         "badge": "Selección Oficial",
         "title": "Selección oficial 2026",
         "subtitle": "18 cortos, 17 en competencia. Arrastrá para recorrer.",
-        "outOfCompetition": "Fuera de Competencia",
+        "outOfCompetition": "Fuera de competencia",
         "outOfCompetitionShort": "F/C"
     },
     "hero": {
@@ -57,7 +57,7 @@
         "dates": "1 y 2 de abril de 2027",
         "togetherWith": "junto con",
         "present": "presentan",
-        "kicker": "2.ª edición · Festival de cine con IA"
+        "kicker": "Segunda edición del festival de cine con IA"
     },
     "festival": {
         "title": "El Festival",
@@ -426,6 +426,7 @@
                 "value": "331",
                 "label": "Asistentes en dos noches"
             }
-        ]
+        ],
+        "summary": "Recibimos 1.400 cortos de 91 países. Dieciocho llegaron a la pantalla grande y 331 personas los vieron en dos noches."
     }
 }
