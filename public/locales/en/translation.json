@@ -542,7 +542,21 @@
         },
         "call": {
             "title": "2027 Open Call",
-            "p1": "Submit your AI short film between January 15 and March 1, 2027.",
+            "p1": "Submit your AI short film between January 15 and March 1, 2027. The early bird rate runs until January 31, and the official selection is announced on March 20.",
+            "prizesTitle": "Awards",
+            "prizes": [
+                "Best Short Film: USD 2,500",
+                "Best Uruguayan Short: prize to be announced",
+                "Special mentions with a diploma"
+            ],
+            "rulesTitle": "What we ask",
+            "rules": [
+                "AI is a central tool in at least one stage of production.",
+                "3 to 15 minutes, credits included.",
+                "Completed after June 1, 2026.",
+                "All genres: fiction, experimental, music video, documentary or essay.",
+                "If it isn’t in Spanish or English, with Spanish subtitles (we’ll add them for free if you’re selected)."
+            ],
             "p2": "What’s the one moment you want a stranger in Montevideo to remember on the way home?",
             "cta": "View on FilmFreeway"
         },

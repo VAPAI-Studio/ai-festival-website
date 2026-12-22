@@ -542,7 +542,21 @@
         },
         "call": {
             "title": "Convocatoria 2027",
-            "p1": "Recibimos cortos realizados con IA del 15 de enero al 1 de marzo de 2027.",
+            "p1": "Recibimos cortos hechos con IA del 15 de enero al 1 de marzo de 2027. La tarifa early bird vale hasta el 31 de enero, y la selección oficial se comunica el 20 de marzo.",
+            "prizesTitle": "Premios",
+            "prizes": [
+                "Mejor cortometraje: USD 2.500",
+                "Mejor corto uruguayo: premio a anunciar",
+                "Menciones especiales con diploma"
+            ],
+            "rulesTitle": "Qué pedimos",
+            "rules": [
+                "La IA es una herramienta central en al menos una etapa de la producción.",
+                "Entre 3 y 15 minutos, con créditos.",
+                "Terminado después del 1 de junio de 2026.",
+                "Todos los géneros: ficción, experimental, videoclip, documental o ensayo.",
+                "Si no está en español o inglés, con subtítulos en español (si quedás seleccionado, te los hacemos gratis)."
+            ],
             "p2": "¿Qué momento de tu película querés que alguien en Montevideo recuerde camino a casa?",
             "cta": "Ver en FilmFreeway"
         },

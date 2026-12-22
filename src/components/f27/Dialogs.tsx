@@ -5,6 +5,10 @@ import { closeOnBackdrop, onDialog, VENUE_MAP, type DialogId } from "../../lib/f
 
 export function Dialogs() {
   const { t } = useTranslation();
+  const list = (key: string) => {
+    const v = t(key, { returnObjects: true });
+    return Array.isArray(v) ? (v as string[]) : [];
+  };
   const callRef = useRef<HTMLDialogElement>(null);
   const visitRef = useRef<HTMLDialogElement>(null);
 
@@ -17,6 +21,16 @@ export function Dialogs() {
         <span className="lbl">Sticks n’ Festival</span>
         <h2 id="calltitle">{t("f27.call.title")}</h2>
         <p>{t("f27.call.p1")}</p>
+        <div className="callfacts">
+          <div>
+            <h3>{t("f27.call.prizesTitle")}</h3>
+            <ul>{list("f27.call.prizes").map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+          <div>
+            <h3>{t("f27.call.rulesTitle")}</h3>
+            <ul>{list("f27.call.rules").map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+        </div>
         <p>{t("f27.call.p2")}</p>
         <a href={siteConfig.links.filmfreeway} className="cta" target="_blank" rel="noopener">{t("f27.call.cta")}</a>
       </dialog>

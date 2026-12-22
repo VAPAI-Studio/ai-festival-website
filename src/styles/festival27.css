@@ -203,6 +203,12 @@
 .f27-dialog h2 { font-size: clamp(37px, 4.5vw, 64px); margin: 25px 0 30px; }
 .f27-dialog p { font-size: 20px; }
 .f27-dialog .cta { margin-top: 24px; }
+.f27-dialog { max-width: min(92vw, 780px); max-height: 92svh; overflow-y: auto; }
+.f27 .callfacts { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; margin: 24px 0 8px; border-block: 2px solid; padding: 20px 0; }
+.f27 .callfacts h3 { font: 700 22px/1.1 var(--gro); letter-spacing: -.04em; margin: 0 0 10px; }
+.f27 .callfacts ul { margin: 0; padding-left: 1.1em; list-style: disc; font-size: 16px; line-height: 1.4; letter-spacing: -.015em; }
+.f27 .callfacts li + li { margin-top: 6px; }
+@media (max-width: 760px) { .f27 .callfacts { grid-template-columns: 1fr; gap: 18px; } }
 .f27-dialog .choices .cta { margin-top: 0; }
 .f27 .maplink { display: inline-block; margin: .55em 0; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 body:has(dialog[open]) { overflow: hidden; }
